@@ -7,130 +7,38 @@
     height: 100%;
     scroll-behavior: smooth;
   }
-  
+
   body {
     @apply antialiased;
   }
 
-  /* Dark mode styles */
   .dark {
     color-scheme: dark;
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-  
-  .animate-gradient {
-    animation: gradient 3s ease infinite;
-  }
-  
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-  
-  .animate-scroll {
-    animation: scroll 2s ease-in-out infinite;
-  }
-  
-  .animate-blink {
-    animation: blink 1s step-end infinite;
-  }
-
-  /* Custom dark mode backgrounds */
   .bg-theme-primary {
-    @apply bg-white dark:bg-gray-900;
+    @apply bg-white dark:bg-blue-800;
   }
-  
-  .bg-theme-secondary {
-    @apply bg-gray-50 dark:bg-gray-800;
-  }
-  
+
   .bg-theme-card {
-    @apply bg-white dark:bg-gray-800;
+    @apply bg-white dark:bg-blue-800;
   }
-  
+
   .text-theme-primary {
-    @apply text-gray-900 dark:text-gray-100;
+    @apply text-blue-500 dark:text-blue-50;
   }
-  
+
   .text-theme-secondary {
-    @apply text-gray-600 dark:text-gray-300;
+    @apply text-blue-400 dark:text-blue-100;
   }
-  
+
   .text-theme-muted {
-    @apply text-gray-500 dark:text-gray-400;
+    @apply text-blue-400 dark:text-blue-200;
   }
-  
+
   .border-theme {
-    @apply border-gray-200 dark:border-gray-700;
+    @apply border-blue-50 dark:border-blue-700;
   }
-  
-  .hover-theme {
-    @apply hover:bg-gray-100 dark:hover:bg-gray-700;
-  }
-}
-
-@keyframes gradient {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-}
-
-@keyframes blink {
-  0%, 50% {
-    opacity: 1;
-  }
-  51%, 100% {
-    opacity: 0;
-  }
-}
-
-@keyframes scroll-slow {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-scroll-slow {
-  animation: scroll-slow 30s linear infinite;
-}
-
-.pause-animation:hover {
-  animation-play-state: paused;
 }

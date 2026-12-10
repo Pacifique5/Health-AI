@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, User, Bell, Shield, Palette, Globe, Save, Check } from "lucide-react";
+import { X, User, Bell, Shield, Palette, Globe, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -129,16 +129,16 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-800/40 p-4 backdrop-blur-sm">
       <div className="max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-200 p-6">
-          <h2 className="text-2xl font-bold text-gray-800">Settings</h2>
+        <div className="flex items-center justify-between border-b border-blue-50 p-6">
+          <h2 className="text-2xl font-bold text-blue-400">Settings</h2>
           <Button
             onClick={onClose}
             variant="ghost"
             size="sm"
-            className="rounded-xl hover:bg-gray-100"
+            className="rounded-xl hover:bg-blue-100"
           >
             <X className="h-5 w-5" />
           </Button>
@@ -146,7 +146,7 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
 
         <div className="flex h-[600px]">
           {/* Sidebar */}
-          <div className="w-64 border-r border-gray-200 bg-gray-50 p-4">
+          <div className="w-64 border-r border-blue-50 bg-blue-50 p-4">
             <nav className="space-y-2">
               {tabs.map((tab) => (
                 <button
@@ -154,8 +154,8 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition ${
                     activeTab === tab.id
-                      ? "bg-blue-100 text-blue-700"
-                      : "text-gray-600 hover:bg-gray-100"
+                      ? "bg-blue-100 text-blue-400"
+                      : "text-blue-400 hover:bg-blue-100"
                   }`}
                 >
                   <tab.icon className="h-5 w-5" />
@@ -169,37 +169,37 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
           <div className="flex-1 overflow-y-auto p-6">
             {activeTab === "profile" && (
               <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-gray-800">Profile Settings</h3>
+                <h3 className="text-xl font-semibold text-blue-400">Profile Settings</h3>
                 <Card className="p-6">
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-blue-400 mb-2">
                         Username
                       </label>
                       <input
                         type="text"
                         value={formData.username}
                         onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                        className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                         placeholder="Enter your username"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-blue-400 mb-2">
                         Email
                       </label>
                       <input
                         type="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                        className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                         placeholder="Enter your email"
                       />
                     </div>
                     <Button 
                       onClick={handleSaveProfile}
                       disabled={saveStatus === "saving"}
-                      className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2"
+                      className="bg-blue-400 hover:bg-blue-500 flex items-center gap-2"
                     >
                       {saveStatus === "saving" && <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full" />}
                       {saveStatus === "saved" && <Check className="h-4 w-4" />}
@@ -212,13 +212,13 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
 
             {activeTab === "notifications" && (
               <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-gray-800">Notification Settings</h3>
+                <h3 className="text-xl font-semibold text-blue-400">Notification Settings</h3>
                 <Card className="p-6">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="font-medium text-gray-800">Email Notifications</h4>
-                        <p className="text-sm text-gray-600">Receive updates via email</p>
+                        <h4 className="font-medium text-blue-400">Email Notifications</h4>
+                        <p className="text-sm text-blue-400">Receive updates via email</p>
                       </div>
                       <input 
                         type="checkbox" 
@@ -229,8 +229,8 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
                     </div>
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="font-medium text-gray-800">Health Reminders</h4>
-                        <p className="text-sm text-gray-600">Get reminders for health checkups</p>
+                        <h4 className="font-medium text-blue-400">Health Reminders</h4>
+                        <p className="text-sm text-blue-400">Get reminders for health checkups</p>
                       </div>
                       <input 
                         type="checkbox" 
@@ -246,13 +246,13 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
 
             {activeTab === "privacy" && (
               <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-gray-800">Privacy Settings</h3>
+                <h3 className="text-xl font-semibold text-blue-400">Privacy Settings</h3>
                 <Card className="p-6">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="font-medium text-gray-800">Data Collection</h4>
-                        <p className="text-sm text-gray-600">Allow anonymous usage analytics</p>
+                        <h4 className="font-medium text-blue-400">Data Collection</h4>
+                        <p className="text-sm text-blue-400">Allow anonymous usage analytics</p>
                       </div>
                       <input 
                         type="checkbox" 
@@ -263,8 +263,8 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
                     </div>
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="font-medium text-gray-800">Conversation History</h4>
-                        <p className="text-sm text-gray-600">Save conversation history locally</p>
+                        <h4 className="font-medium text-blue-400">Conversation History</h4>
+                        <p className="text-sm text-blue-400">Save conversation history locally</p>
                       </div>
                       <input 
                         type="checkbox" 
@@ -273,8 +273,8 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
                         onChange={(e) => handleSettingChange("conversationHistory", e.target.checked)}
                       />
                     </div>
-                    <div className="border-t border-gray-200 pt-4 mt-4">
-                      <h4 className="font-medium text-gray-800 mb-3">Data Management</h4>
+                    <div className="border-t border-blue-50 pt-4 mt-4">
+                      <h4 className="font-medium text-blue-400 mb-3">Data Management</h4>
                       <div className="space-y-2">
                         <Button
                           onClick={handleExportData}
@@ -299,11 +299,11 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
 
             {activeTab === "appearance" && (
               <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-gray-800">Appearance Settings</h3>
+                <h3 className="text-xl font-semibold text-blue-400">Appearance Settings</h3>
                 <Card className="p-6">
                   <div className="space-y-4">
                     <div>
-                      <h4 className="font-medium text-gray-800 mb-2">Theme</h4>
+                      <h4 className="font-medium text-blue-400 mb-2">Theme</h4>
                       <div className="space-y-2">
                         <label className="flex items-center gap-2">
                           <input 
@@ -344,15 +344,15 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
 
             {activeTab === "language" && (
               <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-gray-800">Language Settings</h3>
+                <h3 className="text-xl font-semibold text-blue-400">Language Settings</h3>
                 <Card className="p-6">
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-blue-400 mb-2">
                         Interface Language
                       </label>
                       <select 
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                        className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                         value={settings.language}
                         onChange={(e) => handleSettingChange("language", e.target.value)}
                       >

@@ -2,7 +2,6 @@
 
 import { X, Activity, Heart, Shield, Clock, CheckCircle, AlertCircle, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { useState } from "react";
 
 interface QuickActionModalProps {
@@ -30,7 +29,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
         return (
           <>
             <div className="flex items-center gap-3 mb-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-white shadow-lg">
                 <Activity className="h-6 w-6" />
               </div>
               <div>
@@ -73,7 +72,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Severity level
                 </label>
                 <div className="flex gap-2">
@@ -84,8 +83,8 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
                       onClick={() => setFormData({ ...formData, severity: level })}
                       className={`flex-1 rounded-lg border-2 px-4 py-2 text-sm font-medium transition ${
                         formData.severity === level
-                          ? "border-blue-500 bg-blue-50 text-blue-700"
-                          : "border-gray-300 text-gray-700 hover:border-gray-400"
+                          ? "border-blue-500 bg-blue-50 text-blue-400"
+                          : "border-blue-300 text-blue-400 hover:border-blue-400"
                       }`}
                     >
                       {level}
@@ -96,8 +95,8 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
 
               <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
                 <div className="flex items-start gap-2">
-                  <Info className="h-5 w-5 text-blue-600 mt-0.5" />
-                  <p className="text-sm text-blue-800">
+                  <Info className="h-5 w-5 text-blue-400 mt-0.5" />
+                  <p className="text-sm text-blue-400">
                     This information will help our AI provide more accurate health insights. For emergencies, please call 116 immediately.
                   </p>
                 </div>
@@ -114,7 +113,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600"
+                  className="flex-1 bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-400 hover:to-blue-500"
                 >
                   Analyze Symptoms
                 </Button>
@@ -127,24 +126,24 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
         return (
           <>
             <div className="flex items-center gap-3 mb-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-lg">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-400 text-white shadow-lg">
                 <Heart className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-800">Heart Health Check</h2>
-                <p className="text-sm text-gray-600">Monitor your cardiovascular wellness</p>
+                <h2 className="text-2xl font-bold text-blue-400">Heart Health Check</h2>
+                <p className="text-sm text-blue-400">Monitor your cardiovascular wellness</p>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Do you have any heart-related concerns? *
                 </label>
                 <textarea
                   required
                   rows={3}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-red-500 focus:ring-2 focus:ring-red-200"
+                  className="w-full rounded-lg border border-blue-50 px-3 py-2 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                   placeholder="e.g., chest pain, irregular heartbeat, shortness of breath..."
                   value={formData.concerns || ""}
                   onChange={(e) => setFormData({ ...formData, concerns: e.target.value })}
@@ -153,24 +152,24 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-blue-400 mb-2">
                     Age
                   </label>
                   <input
                     type="number"
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-red-500 focus:ring-2 focus:ring-red-200"
+                    className="w-full rounded-lg border border-blue-50 px-3 py-2 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                     placeholder="Your age"
                     value={formData.age || ""}
                     onChange={(e) => setFormData({ ...formData, age: e.target.value })}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-blue-400 mb-2">
                     Blood Pressure (if known)
                   </label>
                   <input
                     type="text"
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-red-500 focus:ring-2 focus:ring-red-200"
+                    className="w-full rounded-lg border border-blue-50 px-3 py-2 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                     placeholder="e.g., 120/80"
                     value={formData.bloodPressure || ""}
                     onChange={(e) => setFormData({ ...formData, bloodPressure: e.target.value })}
@@ -179,7 +178,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Risk factors (select all that apply)
                 </label>
                 <div className="space-y-2">
@@ -199,7 +198,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
                           });
                         }}
                       />
-                      <span className="text-sm text-gray-700">{factor}</span>
+                      <span className="text-sm text-blue-400">{factor}</span>
                     </label>
                   ))}
                 </div>
@@ -225,7 +224,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600"
+                  className="flex-1 bg-blue-400 hover:bg-blue-500"
                 >
                   Get Heart Health Insights
                 </Button>
@@ -238,23 +237,23 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
         return (
           <>
             <div className="flex items-center gap-3 mb-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-white shadow-lg">
                 <Shield className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-800">Preventive Care</h2>
-                <p className="text-sm text-gray-600">Stay healthy with proactive measures</p>
+                <h2 className="text-2xl font-bold text-blue-400">Preventive Care</h2>
+                <p className="text-sm text-blue-400">Stay healthy with proactive measures</p>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   What area of preventive care interests you? *
                 </label>
                 <select
                   required
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-green-500 focus:ring-2 focus:ring-green-200"
+                  className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   value={formData.careType || ""}
                   onChange={(e) => setFormData({ ...formData, careType: e.target.value })}
                 >
@@ -270,11 +269,11 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Age group
                 </label>
                 <select
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-green-500 focus:ring-2 focus:ring-green-200"
+                  className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   value={formData.ageGroup || ""}
                   onChange={(e) => setFormData({ ...formData, ageGroup: e.target.value })}
                 >
@@ -287,22 +286,22 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Any specific health goals?
                 </label>
                 <textarea
                   rows={3}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-green-500 focus:ring-2 focus:ring-green-200"
+                  className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   placeholder="e.g., lose weight, improve sleep, reduce stress..."
                   value={formData.goals || ""}
                   onChange={(e) => setFormData({ ...formData, goals: e.target.value })}
                 />
               </div>
 
-              <div className="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
                 <div className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
-                  <div className="text-sm text-green-800">
+                  <CheckCircle className="h-5 w-5 text-blue-400 mt-0.5" />
+                  <div className="text-sm text-blue-400">
                     <p className="font-semibold mb-1">Prevention is key!</p>
                     <p>Regular check-ups and healthy habits can prevent many diseases. We'll provide personalized recommendations.</p>
                   </div>
@@ -320,7 +319,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600"
+                  className="flex-1 bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-400 hover:to-blue-500"
                 >
                   Get Recommendations
                 </Button>
@@ -333,24 +332,24 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
         return (
           <>
             <div className="flex items-center gap-3 mb-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-purple-500 to-violet-500 text-white shadow-lg">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-white shadow-lg">
                 <Clock className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-800">Medication Reminder</h2>
-                <p className="text-sm text-gray-600">Never miss your medication</p>
+                <h2 className="text-2xl font-bold text-blue-400">Medication Reminder</h2>
+                <p className="text-sm text-blue-400">Never miss your medication</p>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Medication name *
                 </label>
                 <input
                   required
                   type="text"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                  className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   placeholder="e.g., Aspirin, Metformin..."
                   value={formData.medicationName || ""}
                   onChange={(e) => setFormData({ ...formData, medicationName: e.target.value })}
@@ -359,25 +358,25 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-blue-400 mb-2">
                     Dosage *
                   </label>
                   <input
                     required
                     type="text"
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                    className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                     placeholder="e.g., 500mg"
                     value={formData.dosage || ""}
                     onChange={(e) => setFormData({ ...formData, dosage: e.target.value })}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-blue-400 mb-2">
                     Frequency *
                   </label>
                   <select
                     required
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                    className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                     value={formData.frequency || ""}
                     onChange={(e) => setFormData({ ...formData, frequency: e.target.value })}
                   >
@@ -392,7 +391,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Preferred reminder times
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -412,29 +411,29 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
                           });
                         }}
                       />
-                      <span className="text-sm text-gray-700">{time}</span>
+                      <span className="text-sm text-blue-400">{time}</span>
                     </label>
                   ))}
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Special instructions
                 </label>
                 <textarea
                   rows={2}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                  className="w-full rounded-lg border border-blue-300 px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   placeholder="e.g., Take with food, avoid alcohol..."
                   value={formData.instructions || ""}
                   onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
                 />
               </div>
 
-              <div className="bg-purple-50 border-l-4 border-purple-500 p-4 rounded">
+              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
                 <div className="flex items-start gap-2">
-                  <Info className="h-5 w-5 text-purple-600 mt-0.5" />
-                  <p className="text-sm text-purple-800">
+                  <Info className="h-5 w-5 text-blue-400 mt-0.5" />
+                  <p className="text-sm text-blue-400">
                     We'll help you track your medication schedule. For now, this information will be saved locally on your device.
                   </p>
                 </div>
@@ -451,7 +450,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 bg-gradient-to-r from-purple-500 to-violet-500 hover:from-purple-600 hover:to-violet-600"
+                  className="flex-1 bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-400 hover:to-blue-500"
                 >
                   Set Reminder
                 </Button>
@@ -466,7 +465,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-800/40 p-4 backdrop-blur-sm">
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-theme-card shadow-2xl">
         <div className="sticky top-0 bg-theme-card border-b border-theme px-6 py-4 flex items-center justify-between rounded-t-3xl">
           <div className="flex-1" />
@@ -474,7 +473,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
             onClick={onClose}
             variant="ghost"
             size="sm"
-            className="rounded-xl hover-theme"
+            className="rounded-xl"
           >
             <X className="h-5 w-5" />
           </Button>

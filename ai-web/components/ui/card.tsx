@@ -1,4 +1,5 @@
 import * as React from "react";
+import { cn } from "@/lib/utils";
 
 function Card({
   className,
@@ -6,9 +7,10 @@ function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-950 dark:text-slate-50 shadow-sm ${
-        className ?? ""
-      }`}
+      className={cn(
+        "rounded-2xl border border-blue-50 bg-white text-blue-500 shadow-none dark:border-blue-800 dark:bg-blue-900 dark:text-white",
+        className
+      )}
       {...props}
     />
   );

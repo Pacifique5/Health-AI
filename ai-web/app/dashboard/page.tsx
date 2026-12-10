@@ -23,7 +23,6 @@ import {
   ThumbsUp,
   ThumbsDown,
   Copy,
-  Share2,
   FileDown,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -53,10 +52,10 @@ interface Conversation {
 }
 
 const quickActions = [
-  { icon: Activity, text: "Check symptoms", color: "from-blue-500 to-cyan-500" },
-  { icon: Heart, text: "Heart health", color: "from-red-500 to-pink-500" },
-  { icon: Shield, text: "Preventive care", color: "from-green-500 to-emerald-500" },
-  { icon: Clock, text: "Medication reminder", color: "from-purple-500 to-violet-500" },
+  { icon: Activity, text: "Check symptoms", color: "from-blue-400 to-blue-500" },
+  { icon: Heart, text: "Heart health", color: "from-blue-400 to-blue-500" },
+  { icon: Shield, text: "Preventive care", color: "from-blue-400 to-blue-500" },
+  { icon: Clock, text: "Medication reminder", color: "from-blue-400 to-blue-500" },
 ] as const;
 
 const emergencyContacts = [
@@ -66,7 +65,7 @@ const emergencyContacts = [
     description:
       "Victims of gender-based violence, including medical and legal.",
     icon: MessageCircle,
-    color: "from-yellow-500 to-orange-600",
+    color: "from-blue-500 to-blue-600",
     urgent: true,
   },
   {
@@ -90,7 +89,7 @@ const emergencyContacts = [
     number: "3029",
     description: "All violences done due to one's gender.",
     icon: Shield,
-    color: "from-orange-500 to-orange-600",
+    color: "from-blue-500 to-blue-600",
     urgent: true,
   },
   {
@@ -98,7 +97,7 @@ const emergencyContacts = [
     number: "116",
     description: "Mental health crisis support",
     icon: MapPin,
-    color: "from-purple-500 to-purple-600",
+    color: "from-blue-500 to-blue-600",
     urgent: false,
   },
   {
@@ -106,7 +105,7 @@ const emergencyContacts = [
     number: "166",
     description: "Report human trafficking or get help for victims.",
     icon: User,
-    color: "from-blue-500 to-cyan-500",
+    color: "from-blue-400 to-blue-500",
     urgent: true,
   },
 ] as const;
@@ -463,14 +462,14 @@ We typically respond within 24 hours during business days.
   const getConfidenceBadge = (confidence?: number) => {
     if (!confidence) return null;
     
-    let color = "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400";
+    let color = "border border-blue-50 bg-white text-blue-400 dark:border-blue-700 dark:bg-blue-800 dark:text-blue-200";
     let label = "Low Confidence";
     
     if (confidence > 70) {
-      color = "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400";
+      color = "bg-blue-400 text-white";
       label = "High Confidence";
     } else if (confidence > 50) {
-      color = "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400";
+      color = "bg-blue-100 text-blue-400 dark:bg-blue-800 dark:text-white";
       label = "Medium Confidence";
     }
     
@@ -485,28 +484,19 @@ We typically respond within 24 hours during business days.
   if (!isAuth) return null;
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-indigo-950">
-      {/* Animated Background */}
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-blue-400/20 via-cyan-400/10 to-transparent rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-purple-400/20 via-pink-400/10 to-transparent rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-      </div>
-
+    <div className="flex h-screen w-full overflow-hidden bg-white dark:bg-blue-800">
       {/* Left Sidebar - Conversations */}
-      <aside className="relative flex w-72 flex-col border-r border-white/20 dark:border-gray-700/20 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 dark:from-black dark:via-gray-900 dark:to-indigo-950 px-4 py-6 text-white h-screen overflow-y-auto backdrop-blur-xl shadow-2xl">
-        <div className="mb-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border border-blue-400/30 mb-2">
-            <Sparkles className="h-4 w-4 text-cyan-400 animate-pulse" />
-            <span className="text-sm font-bold text-cyan-300">AI Assistant</span>
-          </div>
-          <h2 className="text-xl font-bold bg-gradient-to-r from-blue-300 via-cyan-300 to-purple-300 bg-clip-text text-transparent">
+      <aside className="relative flex w-72 flex-col border-r border-blue-50 dark:border-blue-800 bg-white dark:bg-blue-800 px-4 py-6 text-blue-500 dark:text-white h-screen overflow-y-auto">
+        <div className="mb-5">
+          <p className="text-xs font-medium uppercase tracking-wide text-blue-400">SymptomAI</p>
+          <h2 className="mt-1 text-base font-semibold text-blue-500 dark:text-white">
             Conversations
           </h2>
         </div>
         
         <button
           onClick={startNewConversation}
-          className="mb-6 rounded-xl bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500 px-4 py-3 font-bold text-white transition hover:from-blue-600 hover:via-cyan-600 hover:to-purple-600 hover:scale-105 duration-300 shadow-lg hover:shadow-cyan-500/50 animate-shimmer bg-300%"
+          className="mb-4 flex w-full items-center justify-center gap-2 rounded-lg border border-blue-100 bg-blue-50 px-4 py-2.5 text-sm font-medium text-blue-500 hover:bg-white"
         >
           <span className="flex items-center justify-center gap-2">
             <Sparkles className="h-4 w-4" />
@@ -522,8 +512,8 @@ We typically respond within 24 hours during business days.
               onClick={() => selectConversation(conv.id)}
               className={`w-full rounded-xl border px-3 py-3 text-left text-sm transition-all duration-300 ${
                 conv.id === activeConversationId
-                  ? "border-cyan-400/50 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 font-semibold shadow-lg shadow-cyan-500/20 scale-105"
-                  : "border-transparent bg-white/5 hover:bg-white/10 hover:scale-102"
+                  ? "border-blue-50 bg-blue-50 font-semibold text-blue-500"
+                  : "border-transparent text-blue-500 hover:bg-blue-50"
               }`}
               title={conv.title}
             >
@@ -533,39 +523,39 @@ We typically respond within 24 hours during business days.
         </div>
         
         {/* Profile Section with Dropdown */}
-        <div className="relative mt-auto border-t border-white/10 pt-4" ref={profileDropdownRef}>
+        <div className="relative mt-auto border-t border-blue-50 pt-4" ref={profileDropdownRef}>
           <button
             onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-            className="flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-400/30 p-3 transition hover:from-blue-500/30 hover:to-purple-500/30 hover:scale-105 duration-300"
+            className="flex w-full items-center justify-between rounded-xl border border-blue-50 bg-white p-3 transition hover:bg-blue-50"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-cyan-500 to-purple-500 shadow-lg animate-pulse">
-                <User className="h-6 w-6 text-white" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-blue-50 bg-white">
+                <User className="h-6 w-6 text-blue-400" />
               </div>
               <div className="text-left">
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-bold text-blue-500 dark:text-white">
                   {userInfo?.username || "User"}
                 </p>
-                <p className="text-xs text-cyan-300">● Online</p>
+                <p className="text-xs text-blue-400">● Online</p>
               </div>
             </div>
             {showProfileDropdown ? (
-              <ChevronUp className="h-4 w-4 text-cyan-300" />
+              <ChevronUp className="h-4 w-4 text-blue-400" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-cyan-300" />
+              <ChevronDown className="h-4 w-4 text-blue-400" />
             )}
           </button>
 
           {/* Profile Dropdown Menu */}
           {showProfileDropdown && (
-            <div className="absolute bottom-full left-0 right-0 mb-2 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-cyan-400/30 shadow-2xl animate-scale-in backdrop-blur-xl">
+            <div className="absolute bottom-full left-0 right-0 mb-2 rounded-xl bg-white border border-blue-50 shadow-lg animate-scale-in">
               <div className="p-2 space-y-1">
                 <button
                   onClick={() => {
                     handleDownloadApp();
                     setShowProfileDropdown(false);
                   }}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-white transition hover:bg-gradient-to-r hover:from-blue-500/20 hover:to-cyan-500/20"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-blue-500 transition hover:bg-blue-50"
                 >
                   <Download className="h-4 w-4" />
                   Download mobile App
@@ -575,7 +565,7 @@ We typically respond within 24 hours during business days.
                     handleSettings();
                     setShowProfileDropdown(false);
                   }}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-white transition hover:bg-slate-700 dark:hover:bg-gray-800"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-blue-500 transition hover:bg-blue-50"
                 >
                   <Settings className="h-4 w-4" />
                   Settings
@@ -585,18 +575,18 @@ We typically respond within 24 hours during business days.
                     handleContactUs();
                     setShowProfileDropdown(false);
                   }}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-white transition hover:bg-slate-700 dark:hover:bg-gray-800"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-blue-500 transition hover:bg-blue-50"
                 >
                   <Mail className="h-4 w-4" />
                   Contact us
                 </button>
-                <div className="border-t border-slate-600 dark:border-gray-700 my-1"></div>
+                <div className="border-t border-blue-600 dark:border-blue-700 my-1"></div>
                 <button
                   onClick={() => {
                     handleLogout();
                     setShowProfileDropdown(false);
                   }}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-red-400 transition hover:bg-slate-700 dark:hover:bg-gray-800 hover:text-red-300"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-red-600 transition hover:bg-red-50"
                 >
                   <LogOut className="h-4 w-4" />
                   Log out
@@ -608,29 +598,19 @@ We typically respond within 24 hours during business days.
       </aside>
 
       {/* Main Chat Area */}
-      <main className="relative flex-1 flex flex-col min-h-0 overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-        <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-gradient-to-br from-blue-400/20 to-cyan-400/20 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-gradient-to-br from-green-400/20 to-emerald-400/20 blur-3xl" />
-        <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-purple-400/10 to-pink-400/10 blur-3xl" />
-
-        {/* Header - Sticky at top with glass effect */}
-        <header className="flex-shrink-0 sticky top-0 relative z-20 border-b border-white/20 dark:border-gray-700/20 bg-white/70 dark:bg-gray-900/70 p-4 backdrop-blur-xl shadow-lg">
+      <main className="relative flex-1 flex flex-col min-h-0 overflow-hidden bg-white dark:bg-blue-800">
+        <header className="flex-shrink-0 sticky top-0 relative z-20 border-b border-blue-50 bg-white dark:bg-blue-800 p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl blur-lg opacity-50 group-hover:opacity-100 transition-opacity animate-pulse" />
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-cyan-500 to-purple-500 shadow-2xl">
-                  <Bot className="h-7 w-7 text-white animate-pulse" />
-                </div>
-                <div className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-white bg-green-400 animate-pulse shadow-lg" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50">
+                <Bot className="h-5 w-5 text-blue-400" />
               </div>
               <div>
-                <h1 className="text-3xl font-black bg-gradient-to-r from-blue-600 via-cyan-600 to-purple-600 bg-clip-text text-transparent animate-gradient bg-300%">
-                  FIQUE'S-AI
+                <h1 className="text-base font-semibold text-blue-500 dark:text-white">
+                  SymptomAI
                 </h1>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-300 flex items-center gap-2">
-                  <Sparkles className="h-3 w-3 text-yellow-500 animate-pulse" />
-                  Your Smart Health Assistant
+                <p className="text-xs text-blue-400 dark:text-blue-200">
+                  Symptom check
                 </p>
               </div>
             </div>
@@ -639,7 +619,7 @@ We typically respond within 24 hours during business days.
               {messages.length > 0 && (
                 <Button
                   onClick={handleExportChat}
-                  className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 px-4 py-2 text-white shadow-lg transition hover:from-emerald-600 hover:to-teal-700 hover:scale-105 duration-300"
+                  className="h-9 rounded-lg bg-white px-3 text-sm text-blue-500 border border-blue-50 hover:bg-blue-50"
                 >
                   <FileDown className="h-4 w-4" />
                   <span className="hidden sm:inline font-semibold">Export</span>
@@ -647,7 +627,7 @@ We typically respond within 24 hours during business days.
               )}
               <Button
                 onClick={() => setShowEmergencyCards(!showEmergencyCards)}
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-red-600 px-4 py-2 text-white shadow-lg transition hover:from-red-600 hover:to-red-700 hover:scale-105 duration-300 animate-pulse"
+                className="h-9 rounded-lg bg-red-600 px-3 text-sm text-white hover:bg-red-700"
               >
                 <AlertTriangle className="h-4 w-4" />
                 <span className="font-semibold">Emergency</span>
@@ -660,36 +640,26 @@ We typically respond within 24 hours during business days.
         <section className="flex-1 min-h-0 relative z-10 overflow-y-auto p-6">
           {/* Welcome screen - ALWAYS at the top, visible when scrolling up */}
           <div className="mx-auto max-w-xl text-center animate-fade-in mb-8">
-            <div className="relative mx-auto mb-8 inline-block">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full blur-2xl opacity-50 animate-pulse" />
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-cyan-500 to-purple-500 shadow-2xl">
-                <MessageCircle className="h-12 w-12 text-white animate-bounce-slow" />
-              </div>
+            <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50">
+              <MessageCircle className="h-6 w-6 text-blue-400" />
             </div>
-            <h2 className="mb-4 text-3xl font-black bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent animate-gradient bg-300%">
-              Welcome to FIQUE'S-AI
+            <h2 className="mb-3 text-2xl font-semibold tracking-tight text-blue-500 dark:text-white">
+              How can we help today?
             </h2>
-            <p className="mb-10 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+            <p className="mb-8 text-sm leading-6 text-blue-400 dark:text-blue-100">
               I'm here to help you understand your symptoms and provide health guidance. How can I assist you today?
             </p>
-            <div className="grid grid-cols-2 gap-6">
-              {quickActions.map((action, index) => (
-                <Card
+            <div className="grid grid-cols-2 gap-3 text-left">
+              {quickActions.map((action) => (
+                <button
                   key={action.text}
-                  className="group cursor-pointer border-0 bg-white/80 dark:bg-gray-800/80 p-6 backdrop-blur-sm transition hover:scale-110 hover:shadow-2xl duration-300 animate-scale-in rounded-2xl"
-                  style={{ animationDelay: `${index * 100}ms` }}
+                  type="button"
+                  className="rounded-2xl border border-blue-50 bg-white p-4 transition hover:border-blue-50 hover:bg-blue-50 dark:border-blue-800 dark:bg-blue-900"
                   onClick={() => handleQuickAction(action.text)}
                 >
-                  <div className="relative">
-                    <div className={`absolute inset-0 bg-gradient-to-r ${action.color} rounded-xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-300`} />
-                    <div
-                      className={`relative mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-r ${action.color} transition group-hover:scale-110 group-hover:rotate-6 shadow-xl duration-300`}
-                    >
-                      <action.icon className="h-7 w-7 text-white" />
-                    </div>
-                  </div>
-                  <p className="text-base font-bold text-gray-900 dark:text-white">{action.text}</p>
-                </Card>
+                  <action.icon className="h-5 w-5 text-blue-400" />
+                  <p className="mt-3 text-sm font-medium text-blue-500 dark:text-white">{action.text}</p>
+                </button>
               ))}
             </div>
           </div>
@@ -698,12 +668,12 @@ We typically respond within 24 hours during business days.
           {messages.length > 0 && (
             <div className="mb-8 mx-auto max-w-4xl">
               <div className="flex items-center gap-4">
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-700 to-transparent" />
-                <span className="text-sm font-medium text-gray-500 dark:text-gray-400 flex items-center gap-2">
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-300 dark:via-blue-400 to-transparent" />
+                <span className="text-sm font-medium text-blue-500 dark:text-blue-400 flex items-center gap-2">
                   <MessageCircle className="h-4 w-4" />
                   Conversation
                 </span>
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-700 to-transparent" />
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-300 dark:via-blue-400 to-transparent" />
               </div>
             </div>
           )}
@@ -714,44 +684,44 @@ We typically respond within 24 hours during business days.
                 {messages.map((message, index) => (
                   <div
                     key={message.id}
-                    className={`flex items-start gap-3 animate-in slide-in-from-bottom duration-300 ${
+                    className={`flex items-start gap-3 ${
                       message.role === "user" ? "flex-row-reverse text-right" : ""
                     }`}
                     style={{ animationDelay: `${index * 50}ms` }}
                   >
                     <div
-                      className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl shadow-2xl animate-pulse ${
+                      className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl shadow-sm ${
                         message.role === "user"
-                          ? "bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500"
-                          : "bg-gradient-to-br from-blue-500 via-cyan-500 to-teal-500"
+                          ? "bg-blue-400"
+                          : "border border-blue-50 bg-white dark:border-blue-700 dark:bg-blue-900"
                       }`}
                     >
                       {message.role === "user" ? (
                         <User className="h-6 w-6 text-white" />
                       ) : (
-                        <Bot className="h-6 w-6 text-white" />
+                        <Bot className="h-6 w-6 text-blue-400 dark:text-white" />
                       )}
                     </div>
                     <div className={`flex-1 ${message.role === "user" ? "text-right" : "text-left"}`}>
                       <div
-                        className={`inline-block max-w-2xl rounded-2xl p-5 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:scale-102 ${
+                        className={`inline-block max-w-2xl rounded-2xl p-5 ${
                           message.role === "user"
-                            ? "bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white"
-                            : "border-2 border-blue-200/50 dark:border-blue-700/50 bg-white/90 dark:bg-gray-800/90 text-gray-900 dark:text-white"
+                            ? "border border-blue-50 bg-white text-blue-500"
+                            : "border-2 border-blue-50/50 dark:border-blue-700/50 bg-white/90 dark:bg-blue-800/90 text-blue-500 dark:text-white"
                         }`}
                       >
                         <p className="whitespace-pre-wrap text-base leading-relaxed font-medium">{message.content}</p>
                         
                         {/* Confidence Badge for Bot Messages */}
                         {message.role === "bot" && message.confidence && (
-                          <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                          <div className="mt-4 pt-4 border-t border-blue-50 dark:border-blue-700">
                             {getConfidenceBadge(message.confidence)}
                           </div>
                         )}
                       </div>
                       
                       {/* Message Actions */}
-                      <div className="mt-3 flex items-center gap-3 text-xs font-medium text-gray-600 dark:text-gray-400">
+                      <div className="mt-3 flex items-center gap-3 text-xs font-medium text-blue-400 dark:text-blue-400">
                         <span className="flex items-center gap-1">
                           <Clock className="h-3 w-3" />
                           {message.timestamp
@@ -763,10 +733,10 @@ We typically respond within 24 hours during business days.
                         </span>
                         
                         {message.role === "bot" && (
-                          <div className={`flex items-center gap-2 ${message.role === "user" ? "flex-row-reverse" : ""}`}>
+                          <div className="flex items-center gap-2">
                             <button
                               onClick={() => handleCopyMessage(message.content)}
-                              className="p-1.5 rounded-lg hover:bg-gradient-to-r hover:from-blue-100 hover:to-cyan-100 dark:hover:from-blue-900/30 dark:hover:to-cyan-900/30 transition-all duration-300"
+                              className="p-1.5 rounded-lg hover:bg-gradient-to-r hover:from-blue-100 hover:to-blue-100 dark:hover:from-blue-900/30 dark:hover:to-blue-900/30 transition-all duration-300"
                               title="Copy message"
                             >
                               <Copy className="h-3 w-3" />
@@ -775,8 +745,8 @@ We typically respond within 24 hours during business days.
                               onClick={() => handleMessageFeedback(message.id, "positive")}
                               className={`p-1 rounded transition ${
                                 message.feedback === "positive"
-                                  ? "bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400"
-                                  : "hover:bg-gray-200 dark:hover:bg-gray-700"
+                                  ? "bg-blue-100 dark:bg-blue-900/30 text-blue-400 dark:text-blue-400"
+                                  : "hover:bg-blue-200 dark:hover:bg-blue-500"
                               }`}
                               title="Helpful"
                             >
@@ -787,7 +757,7 @@ We typically respond within 24 hours during business days.
                               className={`p-1 rounded transition ${
                                 message.feedback === "negative"
                                   ? "bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400"
-                                  : "hover:bg-gray-200 dark:hover:bg-gray-700"
+                                  : "hover:bg-blue-200 dark:hover:bg-blue-500"
                               }`}
                               title="Not helpful"
                             >
@@ -804,14 +774,14 @@ We typically respond within 24 hours during business days.
 
           {isTyping && (
             <div className="mt-6 mx-auto max-w-4xl flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 shadow-lg">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-400 to-blue-500 shadow-lg">
                   <Bot className="h-5 w-5 text-white" />
                 </div>
-                <div className="rounded-2xl border border-white/20 dark:border-gray-700/20 bg-white/80 dark:bg-gray-800/80 p-4 shadow-lg backdrop-blur-sm">
+                <div className="rounded-2xl border border-white/20 dark:border-blue-700/20 bg-white/80 dark:bg-blue-800/80 p-4 shadow-lg backdrop-blur-sm">
                   <div className="flex gap-1">
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-theme-muted" />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-theme-muted [animation-delay:150ms]" />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-theme-muted [animation-delay:300ms]" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-blue-400" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-blue-400 [animation-delay:150ms]" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-blue-400 [animation-delay:300ms]" />
                   </div>
                 </div>
               </div>
@@ -821,7 +791,7 @@ We typically respond within 24 hours during business days.
         </section>
 
         {/* Input Footer - Fixed at bottom */}
-        <footer className="mt-auto flex-shrink-0 relative z-20 border-t border-white/20 dark:border-gray-700/20 bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl shadow-lg">
+        <footer className="mt-auto flex-shrink-0 relative z-20 border-t border-blue-50 bg-white dark:bg-blue-800">
             <div className="px-4 pt-4 pb-1">
               <form onSubmit={handleSubmit} className="flex gap-3 max-w-4xl mx-auto">
                 <div className="relative flex-1">
@@ -829,19 +799,19 @@ We typically respond within 24 hours during business days.
                     value={input}
                     onChange={(event) => setInput(event.target.value)}
                     placeholder="Describe your signs and symptoms (e.g., fever, cough, headache)..."
-                    className="w-full rounded-2xl border-0 bg-white dark:bg-gray-800 py-3 pl-4 pr-4 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 shadow-sm"
+                    className="h-11 w-full rounded-lg border border-blue-50 bg-white px-3 text-sm text-blue-500 shadow-none placeholder:text-blue-400 focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-blue-700 dark:bg-blue-900 dark:text-white"
                     disabled={isLoading}
                   />
                 </div>
                 <Button
                   type="submit"
                   disabled={isLoading || !input.trim()}
-                  className="rounded-2xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3 text-white shadow-lg transition hover:from-blue-600 hover:to-cyan-600 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+                  className="h-11 rounded-lg border border-blue-100 bg-white px-4 text-blue-500 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Send className="h-5 w-5" />
                 </Button>
               </form>
-              <p className="text-center text-xs text-gray-500 dark:text-gray-400 max-w-4xl mx-auto mt-2">
+              <p className="text-center text-xs text-blue-500 dark:text-blue-400 max-w-4xl mx-auto mt-2">
                 ⚠️ This is for informational purposes only. Always consult healthcare professionals for medical advice.
               </p>
             </div>
@@ -850,9 +820,9 @@ We typically respond within 24 hours during business days.
 
       {/* Emergency Modal Overlay - Shows on top when button is clicked */}
       {showEmergencyCards && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto p-4">
-          <div className="w-full max-w-4xl mt-20 mb-8 animate-in slide-in-from-top duration-300">
-            <div className="rounded-2xl bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600 p-4 text-white shadow-2xl mb-4">
+        <div className="fixed inset-0 z-50 flex items-start justify-center bg-blue-800/40 backdrop-blur-sm overflow-y-auto p-4">
+          <div className="w-full max-w-4xl mt-20 mb-8">
+            <div className="rounded-2xl border border-blue-50 bg-white p-4 text-blue-500 mb-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 animate-pulse">
@@ -872,9 +842,9 @@ We typically respond within 24 hours during business days.
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white dark:bg-gray-800 p-6 shadow-2xl space-y-4">
+            <div className="rounded-2xl bg-white dark:bg-blue-800 p-6 shadow-2xl space-y-4">
               {/* When to Call Section */}
-              <div className="rounded-lg border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-900/20 p-4 text-sm text-blue-700 dark:text-blue-300">
+              <div className="rounded-lg border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-900/20 p-4 text-sm text-blue-400 dark:text-blue-300">
                 <p className="font-semibold mb-2 flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4" />
                   When to Call Emergency Services:
@@ -894,10 +864,10 @@ We typically respond within 24 hours during business days.
                 {emergencyContacts.map((contact, index) => (
                   <Card
                     key={contact.name}
-                    className={`cursor-pointer border-2 p-4 shadow-lg transition hover:scale-105 hover:shadow-2xl animate-in slide-in-from-bottom duration-300 ${
+                    className={`cursor-pointer border-2 p-4 ${
                       contact.urgent 
                         ? "border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-900/10" 
-                        : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800"
+                        : "border-blue-50 dark:border-blue-700 bg-white dark:bg-blue-800"
                     }`}
                     style={{ animationDelay: `${index * 50}ms` }}
                     onClick={() => {
@@ -916,17 +886,17 @@ We typically respond within 24 hours during business days.
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-bold text-base text-gray-900 dark:text-white">{contact.name}</h3>
+                          <h3 className="font-bold text-base text-blue-500 dark:text-white">{contact.name}</h3>
                           {contact.urgent && (
                             <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white flex-shrink-0">
                               URGENT
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">{contact.description}</p>
+                        <p className="text-xs text-blue-400 dark:text-blue-400 mb-2">{contact.description}</p>
                         <div className="flex items-center justify-between mt-3">
-                          <p className="font-mono text-xl font-bold text-gray-900 dark:text-white">{contact.number}</p>
-                          <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-lg">
+                          <p className="font-mono text-xl font-bold text-blue-500 dark:text-white">{contact.number}</p>
+                          <div className="flex items-center gap-1 text-xs text-blue-500 dark:text-blue-400 bg-blue-100 dark:bg-blue-700 px-2 py-1 rounded-lg">
                             <Phone className="h-4 w-4" />
                             Tap to call
                           </div>
@@ -940,7 +910,7 @@ We typically respond within 24 hours during business days.
               {/* Find Nearby Buttons */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4">
                 <Button
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 py-3 font-semibold text-white shadow-lg transition hover:from-blue-600 hover:to-cyan-600"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 py-3 font-semibold text-white shadow-lg transition hover:from-blue-400 hover:to-blue-500"
                   onClick={() => {
                     if (!navigator.geolocation) {
                       alert("Geolocation is not supported by your browser.");
@@ -964,7 +934,7 @@ We typically respond within 24 hours during business days.
                   Find Nearest Hospital
                 </Button>
                 <Button
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 py-3 font-semibold text-white shadow-lg transition hover:from-green-600 hover:to-emerald-600"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 py-3 font-semibold text-white shadow-lg transition hover:from-blue-400 hover:to-blue-500"
                   onClick={() => {
                     if (!navigator.geolocation) {
                       alert("Geolocation is not supported by your browser.");
@@ -989,7 +959,7 @@ We typically respond within 24 hours during business days.
                 </Button>
               </div>
 
-              <div className="rounded-lg bg-orange-50 dark:bg-orange-900/20 p-3 text-xs text-orange-800 dark:text-orange-300 text-center">
+              <div className="rounded-lg bg-blue-50 dark:bg-blue-900/20 p-3 text-xs text-blue-400 dark:text-blue-300 text-center">
                 <strong>Note:</strong> These contacts are for Rwanda. International users should contact their local emergency services.
               </div>
             </div>

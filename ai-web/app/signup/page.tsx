@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bot, Mail, Lock, User, ArrowRight, Eye, EyeOff, CheckCircle, Sparkles, Shield, Heart } from "lucide-react";
+import { Bot, Mail, Lock, User, ArrowRight, Eye, EyeOff, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -92,18 +92,15 @@ export default function SignupPage() {
 
   const passwordStrength = (pass: string) => {
     if (pass.length === 0) return { strength: 0, label: "", color: "" };
-    if (pass.length < 6) return { strength: 1, label: "Weak", color: "bg-red-500" };
-    if (pass.length < 10) return { strength: 2, label: "Medium", color: "bg-yellow-500" };
-    return { strength: 3, label: "Strong", color: "bg-green-500" };
+    if (pass.length < 6) return { strength: 1, label: "Weak", color: "bg-blue-300" };
+    if (pass.length < 10) return { strength: 2, label: "Medium", color: "bg-blue-500" };
+    return { strength: 3, label: "Strong", color: "bg-blue-700" };
   };
 
   const strength = passwordStrength(password);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-3xl" />
+    <div className="min-h-screen bg-white dark:bg-blue-800 flex items-center justify-center p-4 relative overflow-hidden">
       
       {/* Theme Toggle */}
       <div className="absolute top-4 right-4 z-50">
@@ -114,17 +111,17 @@ export default function SignupPage() {
         {/* Left Side - Branding */}
         <div className="hidden lg:block space-y-6">
           <Link href="/" className="inline-flex items-center gap-3 group">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 shadow-xl group-hover:scale-110 transition-transform">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-400 to-blue-500 shadow-xl group-hover:scale-110 transition-transform">
               <Bot className="h-8 w-8 text-white" />
             </div>
-            <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+            <span className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
               SymptomAI
             </span>
           </Link>
           
           <h1 className="text-4xl lg:text-5xl font-bold text-theme-primary leading-tight">
             Start Your Journey to
-            <span className="block bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
               Better Health
             </span>
           </h1>
@@ -137,21 +134,21 @@ export default function SignupPage() {
           {/* Benefits */}
           <div className="space-y-4 pt-4">
             <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0 mt-0.5" />
+              <CheckCircle className="h-6 w-6 text-blue-500 flex-shrink-0 mt-0.5" />
               <div>
                 <div className="font-semibold text-theme-primary">Free to use</div>
                 <div className="text-sm text-theme-secondary">No credit card required</div>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0 mt-0.5" />
+              <CheckCircle className="h-6 w-6 text-blue-500 flex-shrink-0 mt-0.5" />
               <div>
                 <div className="font-semibold text-theme-primary">Instant access</div>
                 <div className="text-sm text-theme-secondary">Start using immediately after signup</div>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-green-500 flex-shrink-0 mt-0.5" />
+              <CheckCircle className="h-6 w-6 text-blue-500 flex-shrink-0 mt-0.5" />
               <div>
                 <div className="font-semibold text-theme-primary">Privacy first</div>
                 <div className="text-sm text-theme-secondary">Your health data stays private</div>
@@ -162,13 +159,13 @@ export default function SignupPage() {
 
         {/* Right Side - Signup Form */}
         <div className="w-full">
-          <div className="bg-theme-card rounded-3xl shadow-2xl p-8 sm:p-10 border border-theme">
+          <div className="rounded-2xl border border-blue-50 bg-white p-8 shadow-sm dark:border-blue-800 dark:bg-blue-900 sm:p-10">
             {/* Mobile Logo */}
             <Link href="/" className="lg:hidden flex items-center gap-2 mb-6 group">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 shadow-lg group-hover:scale-110 transition-transform">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-blue-500 shadow-lg group-hover:scale-110 transition-transform">
                 <Bot className="h-6 w-6 text-white" />
               </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+              <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
                 SymptomAI
               </span>
             </Link>
@@ -187,38 +184,38 @@ export default function SignupPage() {
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Username Field */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Username
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <User className="h-5 w-5 text-gray-400" />
+                    <User className="h-5 w-5 text-blue-400" />
                   </div>
                   <input
                     type="text"
                     required
-                    className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
+                    className="w-full pl-12 pr-4 py-3 border border-blue-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
                     placeholder="johndoe"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                   />
                 </div>
-                <p className="mt-1 text-xs text-gray-500">At least 3 characters, letters, numbers, and underscores only</p>
+                <p className="mt-1 text-xs text-blue-500">At least 3 characters, letters, numbers, and underscores only</p>
               </div>
 
               {/* Email Field */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Email Address
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-gray-400" />
+                    <Mail className="h-5 w-5 text-blue-400" />
                   </div>
                   <input
                     type="email"
                     required
-                    className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
+                    className="w-full pl-12 pr-4 py-3 border border-blue-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -228,17 +225,17 @@ export default function SignupPage() {
 
               {/* Password Field */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Password
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-gray-400" />
+                    <Lock className="h-5 w-5 text-blue-400" />
                   </div>
                   <input
                     type={showPassword ? "text" : "password"}
                     required
-                    className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
+                    className="w-full pl-12 pr-12 py-3 border border-blue-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
                     placeholder="Create a strong password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -249,22 +246,22 @@ export default function SignupPage() {
                     className="absolute inset-y-0 right-0 pr-4 flex items-center"
                   >
                     {showPassword ? (
-                      <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                      <EyeOff className="h-5 w-5 text-blue-400 hover:text-blue-400" />
                     ) : (
-                      <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                      <Eye className="h-5 w-5 text-blue-400 hover:text-blue-400" />
                     )}
                   </button>
                 </div>
                 {password && (
                   <div className="mt-2">
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                      <div className="flex-1 h-2 bg-blue-200 rounded-full overflow-hidden">
                         <div 
                           className={`h-full ${strength.color} transition-all duration-300`}
                           style={{ width: `${(strength.strength / 3) * 100}%` }}
                         />
                       </div>
-                      <span className="text-xs font-medium text-gray-600">{strength.label}</span>
+                      <span className="text-xs font-medium text-blue-400">{strength.label}</span>
                     </div>
                   </div>
                 )}
@@ -272,17 +269,17 @@ export default function SignupPage() {
 
               {/* Confirm Password Field */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-blue-400 mb-2">
                   Confirm Password
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-gray-400" />
+                    <Lock className="h-5 w-5 text-blue-400" />
                   </div>
                   <input
                     type={showConfirmPassword ? "text" : "password"}
                     required
-                    className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
+                    className="w-full pl-12 pr-12 py-3 border border-blue-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
                     placeholder="Confirm your password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -293,9 +290,9 @@ export default function SignupPage() {
                     className="absolute inset-y-0 right-0 pr-4 flex items-center"
                   >
                     {showConfirmPassword ? (
-                      <EyeOff className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                      <EyeOff className="h-5 w-5 text-blue-400 hover:text-blue-400" />
                     ) : (
-                      <Eye className="h-5 w-5 text-gray-400 hover:text-gray-600" />
+                      <Eye className="h-5 w-5 text-blue-400 hover:text-blue-400" />
                     )}
                   </button>
                 </div>
@@ -307,15 +304,15 @@ export default function SignupPage() {
                   type="checkbox"
                   checked={agreedToTerms}
                   onChange={(e) => setAgreedToTerms(e.target.checked)}
-                  className="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="mt-1 rounded border-blue-300 text-blue-400 focus:ring-blue-500"
                 />
-                <label className="ml-2 text-sm text-gray-600">
+                <label className="ml-2 text-sm text-blue-400">
                   I agree to the{" "}
-                  <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
+                  <a href="#" className="text-blue-400 hover:text-blue-400 font-medium">
                     Terms of Service
                   </a>{" "}
                   and{" "}
-                  <a href="#" className="text-blue-600 hover:text-blue-700 font-medium">
+                  <a href="#" className="text-blue-400 hover:text-blue-400 font-medium">
                     Privacy Policy
                   </a>
                 </label>
@@ -325,7 +322,7 @@ export default function SignupPage() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white py-6 rounded-xl shadow-lg text-lg font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-400 hover:to-blue-500 text-white py-6 rounded-xl shadow-lg text-lg font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <div className="flex items-center justify-center gap-2">
@@ -344,23 +341,23 @@ export default function SignupPage() {
             {/* Divider */}
             <div className="relative my-8">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-200"></div>
+                <div className="w-full border-t border-blue-50"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-white text-gray-500">Already have an account?</span>
+                <span className="px-4 bg-white text-blue-500">Already have an account?</span>
               </div>
             </div>
 
             {/* Sign In Link */}
             <div className="text-center">
-              <Link href="/login" className="font-semibold text-blue-600 hover:text-blue-700">
+              <Link href="/login" className="font-semibold text-blue-400 hover:text-blue-400">
                 Sign in instead
               </Link>
             </div>
 
             {/* Back to Home */}
             <div className="mt-6 text-center">
-              <Link href="/" className="text-sm text-gray-500 hover:text-gray-700 inline-flex items-center gap-1">
+              <Link href="/" className="text-sm text-blue-500 hover:text-blue-400 inline-flex items-center gap-1">
                 ← Back to home
               </Link>
             </div>
@@ -368,7 +365,7 @@ export default function SignupPage() {
 
           {/* Trust Badge */}
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-blue-500">
               🔒 Your data is secure and encrypted
             </p>
           </div>
