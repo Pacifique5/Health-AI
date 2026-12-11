@@ -6,7 +6,6 @@ import {
   Activity,
   Shield,
   Clock,
-  Bot,
   CheckCircle,
   ArrowRight,
   Menu,
@@ -136,9 +135,7 @@ export default function LandingPage() {
       <header className="glass sticky top-0 z-50 border-x-0 border-t-0">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <Bot className="h-5 w-5" />
-            </span>
+            <img src="/assistant.jpg" alt="" className="h-9 w-9 rounded-xl object-cover ring-2 ring-white/80" />
             <span className="text-base font-semibold tracking-tight">SymptomAI</span>
           </a>
 
@@ -235,52 +232,28 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="glass animate-fade-up rounded-3xl p-5" style={{ animationDelay: "80ms" }}>
-            <div className="mb-4 flex items-center gap-3">
-              <img
-                src="/assistant.jpg"
-                alt=""
-                className="h-12 w-12 animate-float rounded-2xl object-cover ring-4 ring-white/70 dark:ring-white/10"
-              />
-              <div>
-                <p className="text-sm font-medium">SymptomAI</p>
-                <p className="text-xs text-blue-600 dark:text-slate-300">Ready to listen</p>
-              </div>
-            </div>
-            <div className="flex items-center justify-between border-b border-white/60 pb-3 dark:border-white/10">
-              <span className="text-sm font-medium">Sample check</span>
-              <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-                72% match
-              </span>
-            </div>
-            <div className="mt-4 space-y-3">
-              <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-blue-600 px-4 py-2.5 text-sm text-white">
-                Fever, sore throat, and a headache since yesterday.
-              </div>
-              <div className="glass-strong max-w-[90%] rounded-2xl rounded-bl-md px-4 py-3 text-sm leading-6 text-blue-900 dark:text-slate-100">
-                Closest match looks like a common viral illness. Rest, fluids, and see a clinician if breathing gets harder or the fever stays high.
-              </div>
-            </div>
-            <div className="mt-4 flex items-center gap-3 border-t border-white/60 pt-3 text-xs text-blue-600 dark:border-white/10 dark:text-slate-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-              Guidance only. Not a diagnosis.
-            </div>
+          <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
+            <img
+              src="/chat-preview.jpg"
+              alt="SymptomAI asking a follow-up and explaining a likely viral illness"
+              className="mx-auto w-full max-w-md rounded-[2rem] shadow-[0_24px_60px_rgba(37,99,235,0.18)] ring-1 ring-white/70"
+            />
           </div>
         </section>
 
-        <section className="border-y border-white/50 dark:border-white/10">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
-            {stats.map((stat, index) => (
-              <div
+        <section className="mx-auto max-w-6xl px-6 pb-16">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {stats.map((stat) => (
+              <article
                 key={stat.label}
-                className={`px-6 py-8 ${index % 2 === 1 ? "border-l border-white/50 dark:border-white/10" : ""} ${
-                  index >= 2 ? "border-t border-white/50 md:border-t-0 dark:border-white/10" : ""
-                } ${index > 0 ? "md:border-l md:border-white/50 dark:md:border-white/10" : ""}`}
+                className="glass rounded-3xl p-5 transition duration-300 hover:-translate-y-1"
               >
-                <stat.icon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                <p className="mt-4 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
-                <p className="mt-1 text-sm text-blue-600 dark:text-neutral-400">{stat.label}</p>
-              </div>
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm">
+                  <stat.icon className="h-5 w-5" />
+                </span>
+                <p className="mt-5 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
+                <p className="mt-1 text-sm text-blue-600 dark:text-slate-300">{stat.label}</p>
+              </article>
             ))}
           </div>
         </section>
@@ -429,9 +402,7 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
-                <Bot className="h-5 w-5" />
-              </span>
+              <img src="/assistant.jpg" alt="" className="h-9 w-9 rounded-xl object-cover ring-2 ring-white/80" />
               <span className="text-base font-semibold">SymptomAI</span>
             </div>
             <p className="mt-4 text-sm leading-6 text-blue-600 dark:text-neutral-400">

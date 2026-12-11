@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Bot, Mail, Lock, ArrowRight, Eye, EyeOff, Sparkles, Shield, Heart } from "lucide-react";
+import { Mail, Lock, ArrowRight, Eye, EyeOff, Sparkles, Shield, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -87,9 +87,7 @@ export default function LoginPage() {
         {/* Left Side - Branding */}
         <div className="hidden lg:block space-y-6">
           <Link href="/" className="inline-flex items-center gap-3 group">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">
-              <Bot className="h-7 w-7" />
-            </div>
+            <img src="/assistant.jpg" alt="" className="h-12 w-12 rounded-xl object-cover ring-2 ring-white/80" />
             <span className="text-3xl font-semibold text-blue-900 dark:text-white">
               SymptomAI
             </span>
@@ -144,9 +142,7 @@ export default function LoginPage() {
           <div className="glass rounded-3xl p-8 sm:p-10">
             {/* Mobile Logo */}
             <Link href="/" className="lg:hidden flex items-center gap-2 mb-6 group">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white">
-                <Bot className="h-5 w-5" />
-              </div>
+              <img src="/assistant.jpg" alt="" className="h-10 w-10 rounded-xl object-cover ring-2 ring-white/80" />
               <span className="text-2xl font-semibold text-blue-900 dark:text-white">
                 SymptomAI
               </span>
