@@ -76,7 +76,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-blue-800 flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-white dark:bg-neutral-950 flex items-center justify-center p-4 relative overflow-hidden">
       
       {/* Theme Toggle */}
       <div className="absolute top-4 right-4 z-50">
@@ -87,17 +87,17 @@ export default function LoginPage() {
         {/* Left Side - Branding */}
         <div className="hidden lg:block space-y-6">
           <Link href="/" className="inline-flex items-center gap-3 group">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-400 to-blue-500 shadow-xl group-hover:scale-110 transition-transform">
-              <Bot className="h-8 w-8 text-white" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">
+              <Bot className="h-7 w-7" />
             </div>
-            <span className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
+            <span className="text-3xl font-semibold text-blue-900 dark:text-white">
               SymptomAI
             </span>
           </Link>
           
           <h1 className="text-4xl lg:text-5xl font-bold text-theme-primary leading-tight">
             Welcome Back to Your
-            <span className="block bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
+            <span className="block text-blue-600 dark:text-blue-400">
               Health Journey
             </span>
           </h1>
@@ -141,13 +141,13 @@ export default function LoginPage() {
 
         {/* Right Side - Login Form */}
         <div className="w-full">
-          <div className="rounded-2xl border border-blue-50 bg-white p-8 shadow-sm dark:border-blue-800 dark:bg-blue-900 sm:p-10">
+          <div className="rounded-2xl border border-blue-50 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-10">
             {/* Mobile Logo */}
             <Link href="/" className="lg:hidden flex items-center gap-2 mb-6 group">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-blue-500 shadow-lg group-hover:scale-110 transition-transform">
-                <Bot className="h-6 w-6 text-white" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white">
+                <Bot className="h-5 w-5" />
               </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
+              <span className="text-2xl font-semibold text-blue-900 dark:text-white">
                 SymptomAI
               </span>
             </Link>
@@ -233,7 +233,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-400 hover:to-blue-500 text-white py-6 rounded-xl shadow-lg text-lg font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-12 w-full text-base disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isLoading ? (
                   <div className="flex items-center justify-center gap-2">

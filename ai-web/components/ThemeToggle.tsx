@@ -19,7 +19,7 @@ export default function ThemeToggle() {
       <Button
         variant="ghost"
         size="sm"
-        className="rounded-full p-2 hover:bg-blue-100 dark:hover:bg-blue-800 transition-colors"
+        className="rounded-full border border-blue-100 p-2 hover:bg-blue-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
         disabled
       >
         <div className="h-5 w-5" />
@@ -32,13 +32,13 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       variant="ghost"
       size="sm"
-      className="rounded-full p-2 hover:bg-blue-100 dark:hover:bg-blue-800 transition-colors"
+      className="rounded-full border border-blue-100 p-2 hover:bg-blue-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
     >
       {theme === 'light' ? (
-        <Moon className="h-5 w-5 text-blue-400 dark:text-blue-300" />
+        <Moon className="h-5 w-5 text-blue-700" />
       ) : (
-        <Sun className="h-5 w-5 text-blue-400 dark:text-blue-300" />
+        <Sun className="h-5 w-5 text-neutral-200" />
       )}
     </Button>
   );

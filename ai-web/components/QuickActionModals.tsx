@@ -465,7 +465,7 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-800/40 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/50 p-4 backdrop-blur-sm">
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-theme-card shadow-2xl">
         <div className="sticky top-0 bg-theme-card border-b border-theme px-6 py-4 flex items-center justify-between rounded-t-3xl">
           <div className="flex-1" />

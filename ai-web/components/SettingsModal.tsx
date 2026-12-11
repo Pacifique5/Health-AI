@@ -129,7 +129,7 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-800/40 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/50 p-4 backdrop-blur-sm">
       <div className="max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-blue-50 p-6">

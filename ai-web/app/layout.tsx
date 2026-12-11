@@ -21,7 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="h-full">
       <body
-        className={`${inter.className} antialiased bg-white text-blue-500 dark:bg-blue-800 dark:text-blue-50`}
+        className={`${inter.className} antialiased bg-white text-blue-800 dark:bg-neutral-950 dark:text-neutral-100`}
         suppressHydrationWarning
       >
         <ThemeProvider>

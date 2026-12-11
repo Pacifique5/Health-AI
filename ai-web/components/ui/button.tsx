@@ -9,15 +9,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border border-blue-100 bg-white text-blue-500 hover:bg-blue-50 focus-visible:ring-blue-300 focus-visible:ring-offset-white",
+          "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-400 focus-visible:ring-offset-white dark:bg-blue-500 dark:hover:bg-blue-400 dark:focus-visible:ring-offset-neutral-950",
         destructive:
-          "bg-red-500 text-white hover:bg-red-500/90 focus-visible:ring-red-400 focus-visible:ring-offset-white dark:focus-visible:ring-offset-blue-900",
+          "bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-400 focus-visible:ring-offset-white dark:focus-visible:ring-offset-neutral-950",
         outline:
-          "border border-blue-50 dark:border-blue-700 bg-transparent hover:bg-blue-100 dark:hover:bg-blue-800 focus-visible:ring-blue-400 focus-visible:ring-offset-white dark:focus-visible:ring-offset-blue-900",
+          "border border-blue-200 bg-white text-blue-700 hover:bg-blue-50 focus-visible:ring-blue-400 focus-visible:ring-offset-white dark:border-neutral-700 dark:bg-transparent dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:ring-offset-neutral-950",
         secondary:
-          "bg-blue-100 dark:bg-blue-800 text-blue-500 dark:text-blue-100 hover:bg-blue-100/80 dark:hover:bg-blue-800/80 focus-visible:ring-blue-400 focus-visible:ring-offset-white dark:focus-visible:ring-offset-blue-900",
-        ghost: "hover:bg-blue-100 dark:hover:bg-blue-800 hover:text-blue-500 dark:hover:text-blue-100",
-        link: "text-blue-500 dark:text-blue-100 underline-offset-4 hover:underline",
+          "bg-blue-50 text-blue-700 hover:bg-blue-100 focus-visible:ring-blue-400 focus-visible:ring-offset-white dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 dark:focus-visible:ring-offset-neutral-950",
+        ghost: "text-blue-700 hover:bg-blue-50 dark:text-neutral-200 dark:hover:bg-neutral-800",
+        link: "text-blue-600 underline-offset-4 hover:underline dark:text-blue-400",
       },
       size: {
         default: "h-10 px-4 py-2",

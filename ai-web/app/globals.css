@@ -19,26 +19,26 @@
 
 @layer utilities {
   .bg-theme-primary {
-    @apply bg-white dark:bg-blue-800;
+    @apply bg-white dark:bg-neutral-950;
   }
 
   .bg-theme-card {
-    @apply bg-white dark:bg-blue-800;
+    @apply bg-white dark:bg-neutral-900;
   }
 
   .text-theme-primary {
-    @apply text-blue-500 dark:text-blue-50;
+    @apply text-blue-800 dark:text-neutral-100;
   }
 
   .text-theme-secondary {
-    @apply text-blue-400 dark:text-blue-100;
+    @apply text-blue-600 dark:text-neutral-300;
   }
 
   .text-theme-muted {
-    @apply text-blue-400 dark:text-blue-200;
+    @apply text-blue-500 dark:text-neutral-400;
   }
 
   .border-theme {
-    @apply border-blue-50 dark:border-blue-700;
+    @apply border-blue-100 dark:border-neutral-700;
   }
 }

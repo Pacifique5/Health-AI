@@ -128,24 +128,24 @@ export default function LandingPage() {
   const goToApp = () => router.push(isAuthenticated ? "/dashboard" : "/signup");
 
   return (
-    <div className="min-h-screen bg-white text-blue-500 dark:bg-blue-800 dark:text-white">
-      <header className="sticky top-0 z-50 border-b border-blue-50 bg-white/95 backdrop-blur dark:border-blue-800 dark:bg-blue-800/95">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+    <div className="min-h-screen bg-white text-blue-800 dark:bg-neutral-950 dark:text-neutral-100">
+      <header className="sticky top-0 z-50 border-b border-blue-100 bg-white/90 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/90">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-400">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
               <Bot className="h-5 w-5" />
             </span>
-            <span className="text-base font-medium tracking-tight">SymptomAI</span>
+            <span className="text-base font-semibold tracking-tight">SymptomAI</span>
           </a>
 
           <nav className="hidden items-center gap-8 md:flex">
-            <a href="#features" className="text-sm text-blue-400 hover:text-blue-400 dark:text-blue-100">
+            <a href="#features" className="text-sm text-blue-600 transition hover:text-blue-800 dark:text-neutral-300 dark:hover:text-white">
               Features
             </a>
-            <a href="#how-it-works" className="text-sm text-blue-400 hover:text-blue-400 dark:text-blue-100">
+            <a href="#how-it-works" className="text-sm text-blue-600 transition hover:text-blue-800 dark:text-neutral-300 dark:hover:text-white">
               How it works
             </a>
-            <a href="#testimonials" className="text-sm text-blue-400 hover:text-blue-400 dark:text-blue-100">
+            <a href="#testimonials" className="text-sm text-blue-600 transition hover:text-blue-800 dark:text-neutral-300 dark:hover:text-white">
               Testimonials
             </a>
           </nav>
@@ -155,18 +155,18 @@ export default function LandingPage() {
             <Button
               onClick={() => router.push(isAuthenticated ? "/dashboard" : "/login")}
               variant="outline"
-              className="h-9 rounded-lg border-blue-50 bg-white px-4 text-sm text-blue-500 hover:bg-blue-50 dark:border-blue-700 dark:bg-transparent dark:text-white"
+              className="h-9 px-4"
             >
               {isAuthenticated ? "Dashboard" : "Log in"}
             </Button>
-            <Button onClick={goToApp} className="h-9 rounded-lg border border-blue-100 bg-blue-50 px-4 text-sm text-blue-500 hover:bg-white">
+            <Button onClick={goToApp} className="h-9 px-4">
               {isAuthenticated ? "Open app" : "Get started"}
             </Button>
           </div>
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="rounded-lg p-2 text-blue-500 hover:bg-blue-50 md:hidden dark:text-white dark:hover:bg-blue-900"
+            className="rounded-lg p-2 text-blue-700 hover:bg-blue-50 md:hidden dark:text-neutral-100 dark:hover:bg-neutral-800"
             aria-label="Open menu"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -174,147 +174,186 @@ export default function LandingPage() {
         </div>
 
         {isMenuOpen && (
-          <div className="border-t border-blue-50 px-6 py-4 md:hidden dark:border-blue-800">
+          <div className="animate-fade-in border-t border-blue-100 px-6 py-4 md:hidden dark:border-neutral-800">
             <div className="flex flex-col gap-3 text-sm">
               <a href="#features" onClick={() => setIsMenuOpen(false)}>Features</a>
               <a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>How it works</a>
               <a href="#testimonials" onClick={() => setIsMenuOpen(false)}>Testimonials</a>
-              <Button onClick={goToApp} className="mt-2 h-10 rounded-lg border border-blue-100 bg-blue-50 text-blue-500 hover:bg-white">
-                {isAuthenticated ? "Open app" : "Get started"}
-              </Button>
+              <div className="mt-2 flex gap-2">
+                <Button
+                  variant="outline"
+                  onClick={() => router.push(isAuthenticated ? "/dashboard" : "/login")}
+                  className="h-10 flex-1"
+                >
+                  {isAuthenticated ? "Dashboard" : "Log in"}
+                </Button>
+                <Button onClick={goToApp} className="h-10 flex-1">
+                  {isAuthenticated ? "Open app" : "Get started"}
+                </Button>
+              </div>
             </div>
           </div>
         )}
       </header>
 
       <main id="top">
-        <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 text-center">
-          <p className="text-sm font-medium text-blue-400">Health guidance, clearly explained</p>
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-medium tracking-tight sm:text-5xl">
-            Your AI health companion
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-blue-400 dark:text-blue-100">
-            Describe your symptoms and get a structured read: possible conditions, a confidence score, and what to do next. This is guidance, not a diagnosis.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button onClick={goToApp} className="h-11 rounded-lg border border-blue-100 bg-blue-50 px-5 text-sm font-medium text-blue-500 hover:bg-white">
-              Start free analysis
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}
-              className="h-11 rounded-lg border-blue-50 bg-white px-5 text-sm text-blue-500 hover:bg-blue-50 dark:border-blue-700 dark:bg-transparent dark:text-white"
-            >
-              See how it works
-            </Button>
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-16 lg:grid-cols-2 lg:pt-24">
+          <div className="animate-fade-up">
+            <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Health guidance, clearly explained</p>
+            <h1 className="mt-3 max-w-xl text-4xl font-semibold tracking-tight text-blue-900 sm:text-5xl dark:text-white">
+              Your AI health companion
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-blue-600 dark:text-neutral-300">
+              Describe your symptoms and get a structured read: possible conditions, a confidence score, and what to do next. This is guidance, not a diagnosis.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button onClick={goToApp} className="h-11 px-5">
+                Start free analysis
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}
+                className="h-11 px-5"
+              >
+                See how it works
+              </Button>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-blue-600 dark:text-neutral-400">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                No account required to try
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Shield className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                Private on this device
+              </span>
+            </div>
           </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-blue-400 dark:text-blue-100">
-            <span className="inline-flex items-center gap-2">
-              <CheckCircle className="h-4 w-4 text-blue-400" />
-              No account required to try
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Shield className="h-4 w-4 text-blue-400" />
-              Private on this device
-            </span>
+
+          <div className="animate-fade-up rounded-2xl border border-blue-100 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900" style={{ animationDelay: "80ms" }}>
+            <div className="flex items-center justify-between border-b border-blue-100 pb-3 dark:border-neutral-800">
+              <span className="text-sm font-medium">Sample check</span>
+              <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                72% match
+              </span>
+            </div>
+            <div className="mt-4 space-y-3">
+              <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-blue-600 px-4 py-2.5 text-sm text-white">
+                Fever, sore throat, and a headache since yesterday.
+              </div>
+              <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-blue-100 bg-blue-50 px-4 py-3 text-sm leading-6 text-blue-800 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100">
+                Closest match looks like a common viral illness. Rest, fluids, and see a clinician if breathing gets harder or the fever stays high.
+              </div>
+            </div>
+            <div className="mt-4 flex items-center gap-3 border-t border-blue-100 pt-3 text-xs text-blue-500 dark:border-neutral-800 dark:text-neutral-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+              Guidance only. Not a diagnosis.
+            </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 pb-20">
-          <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-blue-50 bg-white dark:border-blue-800 dark:bg-blue-900 md:grid-cols-4">
+        <section className="border-y border-blue-100 dark:border-neutral-800">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4">
             {stats.map((stat, index) => (
               <div
                 key={stat.label}
-                className={`px-6 py-8 ${index > 0 ? "border-blue-50 dark:border-blue-800" : ""} ${
-                  index % 2 === 1 ? "border-l" : ""
-                } ${index >= 2 ? "border-t md:border-t-0" : ""} ${index >= 1 ? "md:border-l" : ""}`}
+                className={`px-6 py-8 ${index % 2 === 1 ? "border-l border-blue-100 dark:border-neutral-800" : ""} ${
+                  index >= 2 ? "border-t border-blue-100 md:border-t-0 dark:border-neutral-800" : ""
+                } ${index > 0 ? "md:border-l md:border-blue-100 dark:md:border-neutral-800" : ""}`}
               >
-                <stat.icon className="h-5 w-5 text-blue-400" />
-                <p className="mt-4 text-3xl font-medium tracking-tight">{stat.number}</p>
-                <p className="mt-1 text-sm text-blue-400 dark:text-blue-100">{stat.label}</p>
+                <stat.icon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                <p className="mt-4 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
+                <p className="mt-1 text-sm text-blue-600 dark:text-neutral-400">{stat.label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section id="features" className="border-t border-blue-50 dark:border-blue-800">
+        <section id="features">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-blue-400">Features</p>
-              <h2 className="mt-2 text-3xl font-medium tracking-tight">What you get from a check</h2>
-              <p className="mt-3 text-base leading-relaxed text-blue-400 dark:text-blue-100">
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Features</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">What you get from a check</h2>
+              <p className="mt-3 text-base leading-relaxed text-blue-600 dark:text-neutral-300">
                 A short conversation, then a result you can actually use.
               </p>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {features.map((feature) => (
+              {features.map((feature, index) => (
                 <article
                   key={feature.title}
-                  className="rounded-2xl border border-blue-50 bg-white p-6 dark:border-blue-800 dark:bg-blue-900"
+                  className="animate-fade-up rounded-2xl border border-blue-100 border-t-2 border-t-blue-600 bg-white p-6 dark:border-neutral-800 dark:border-t-blue-400 dark:bg-neutral-900"
+                  style={{ animationDelay: `${index * 70}ms` }}
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-400 dark:bg-blue-800">
-                    <feature.icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-medium">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-blue-400 dark:text-blue-100">{feature.description}</p>
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                      <feature.icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-medium">{feature.title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-blue-600 dark:text-neutral-300">{feature.description}</p>
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="how-it-works" className="border-t border-blue-50 dark:border-blue-800">
+        <section id="how-it-works" className="border-t border-blue-100 dark:border-neutral-800">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-blue-400">How it works</p>
-              <h2 className="mt-2 text-3xl font-medium tracking-tight">Three steps, then a clear answer</h2>
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-400">How it works</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">Three steps, then a clear answer</h2>
             </div>
-            <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            <ol className="relative mt-12 grid gap-8 md:grid-cols-3">
+              <div className="absolute left-0 right-0 top-5 hidden h-px bg-blue-100 md:block dark:bg-neutral-800" />
               {steps.map((step) => (
-                <li
-                  key={step.step}
-                  className="rounded-2xl border border-blue-50 bg-white p-6 dark:border-blue-800 dark:bg-blue-900"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-blue-400">{step.step}</span>
-                    <step.icon className="h-5 w-5 text-blue-400" />
+                <li key={step.step} className="relative">
+                  <div className="flex items-center gap-3">
+                    <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
+                      {step.step}
+                    </span>
+                    <step.icon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                   </div>
-                  <h3 className="mt-6 text-lg font-medium">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-blue-400 dark:text-blue-100">{step.description}</p>
+                  <h3 className="mt-4 text-lg font-medium">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-blue-600 dark:text-neutral-300">{step.description}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section id="testimonials" className="border-t border-blue-50 dark:border-blue-800">
+        <section id="testimonials" className="border-t border-blue-100 dark:border-neutral-800">
           <div className="mx-auto max-w-6xl px-6 py-20">
-            <div className="max-w-2xl">
-              <p className="text-sm font-medium text-blue-400">Testimonials</p>
-              <h2 className="mt-2 text-3xl font-medium tracking-tight">What people say</h2>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Testimonials</p>
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">What people say</h2>
+              </div>
+              <div className="flex gap-0.5 text-blue-600 dark:text-blue-400">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {testimonials.map((item) => (
                 <figure
                   key={item.name}
-                  className="flex flex-col rounded-2xl border border-blue-50 bg-white p-6 dark:border-blue-800 dark:bg-blue-900"
+                  className="flex flex-col rounded-2xl border border-blue-100 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900"
                 >
-                  <div className="flex gap-0.5 text-blue-400">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-current" />
-                    ))}
-                  </div>
-                  <blockquote className="mt-4 flex-1 text-sm leading-6 text-blue-500 dark:text-blue-50">
+                  <blockquote className="flex-1 text-sm leading-6 text-blue-800 dark:text-neutral-100">
                     “{item.content}”
                   </blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3 border-t border-blue-50 pt-5 dark:border-blue-800">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-xs font-medium text-blue-400 dark:bg-blue-800 dark:text-white">
+                  <figcaption className="mt-6 flex items-center gap-3 border-t border-blue-100 pt-5 dark:border-neutral-800">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-xs font-medium text-white">
                       {item.avatar}
                     </span>
                     <span>
                       <span className="block text-sm font-medium">{item.name}</span>
-                      <span className="block text-xs text-blue-400 dark:text-blue-200">{item.role}</span>
+                      <span className="block text-xs text-blue-500 dark:text-neutral-400">{item.role}</span>
                     </span>
                   </figcaption>
                 </figure>
@@ -323,45 +362,44 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="border-t border-blue-50 dark:border-blue-800">
+        <section className="border-t border-blue-100 dark:border-neutral-800">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <div className="max-w-2xl">
-              <p className="text-sm font-medium text-blue-400">Team</p>
-              <h2 className="mt-2 text-3xl font-medium tracking-tight">The people behind SymptomAI</h2>
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Team</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">The people behind SymptomAI</h2>
             </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-blue-100 bg-blue-100 sm:grid-cols-2 lg:grid-cols-4 dark:border-neutral-800 dark:bg-neutral-800">
               {team.map((member) => (
-                <article
-                  key={member.name}
-                  className="rounded-2xl border border-blue-50 bg-white p-6 dark:border-blue-800 dark:bg-blue-900"
-                >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-sm font-medium text-blue-400">
+                <article key={member.name} className="bg-white p-6 dark:bg-neutral-900">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-sm font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
                     {member.avatar}
                   </span>
                   <h3 className="mt-4 text-base font-medium">{member.name}</h3>
-                  <p className="mt-1 text-sm text-blue-400 dark:text-blue-200">{member.role}</p>
-                  <p className="mt-3 text-sm text-blue-400 dark:text-blue-100">{member.bio}</p>
+                  <p className="mt-1 text-sm text-blue-600 dark:text-blue-400">{member.role}</p>
+                  <p className="mt-3 text-sm text-blue-500 dark:text-neutral-400">{member.bio}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="border-t border-blue-50 dark:border-blue-800">
+        <section className="border-t border-blue-100 dark:border-neutral-800">
           <div className="mx-auto max-w-6xl px-6 py-20">
-            <div className="rounded-2xl border border-blue-50 bg-white px-8 py-12 text-center dark:border-blue-800 dark:bg-blue-900 sm:px-16">
-              <h2 className="text-3xl font-medium tracking-tight">Ready when you are</h2>
-              <p className="mx-auto mt-3 max-w-xl text-base text-blue-400 dark:text-blue-100">
-                Start a check in a few sentences. If something feels urgent, contact emergency services instead.
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Button onClick={goToApp} className="h-11 rounded-lg border border-blue-100 bg-blue-50 px-5 text-sm text-blue-500 hover:bg-white">
+            <div className="flex flex-col items-start justify-between gap-8 rounded-2xl bg-blue-600 px-8 py-10 text-white sm:px-12 md:flex-row md:items-center dark:bg-neutral-900 dark:text-neutral-100 dark:ring-1 dark:ring-neutral-800">
+              <div className="max-w-xl">
+                <h2 className="text-3xl font-semibold tracking-tight">Ready when you are</h2>
+                <p className="mt-3 text-base text-blue-50 dark:text-neutral-300">
+                  Start a check in a few sentences. If something feels urgent, contact emergency services instead.
+                </p>
+              </div>
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <Button onClick={goToApp} className="h-11 bg-white px-5 text-blue-700 hover:bg-blue-50 dark:bg-blue-500 dark:text-white dark:hover:bg-blue-400">
                   Get started free
                 </Button>
                 <Button
                   variant="outline"
                   onClick={() => router.push("/login")}
-                  className="h-11 rounded-lg border-blue-50 bg-white px-5 text-sm text-blue-500 hover:bg-blue-50 dark:border-blue-700 dark:bg-transparent dark:text-white"
+                  className="h-11 border-white/40 bg-transparent px-5 text-white hover:bg-white/10 dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800"
                 >
                   Sign in
                 </Button>
@@ -371,55 +409,55 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-blue-50 bg-white dark:border-blue-800 dark:bg-blue-800">
+      <footer className="border-t border-blue-100 bg-white dark:border-neutral-800 dark:bg-neutral-950">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
-          <div className="md:col-span-1">
+          <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-400">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
                 <Bot className="h-5 w-5" />
               </span>
-              <span className="text-base font-medium">SymptomAI</span>
+              <span className="text-base font-semibold">SymptomAI</span>
             </div>
-            <p className="mt-4 text-sm leading-6 text-blue-400 dark:text-blue-100">
+            <p className="mt-4 text-sm leading-6 text-blue-600 dark:text-neutral-400">
               A symptom assistant for educational use. It does not replace a clinician.
             </p>
           </div>
           <div>
             <h3 className="text-sm font-medium">Product</h3>
-            <ul className="mt-4 space-y-2 text-sm text-blue-400 dark:text-blue-100">
-              <li><a href="#features" className="hover:text-blue-400">Features</a></li>
-              <li><a href="#how-it-works" className="hover:text-blue-400">How it works</a></li>
-              <li><a href="#testimonials" className="hover:text-blue-400">Testimonials</a></li>
+            <ul className="mt-4 space-y-2 text-sm text-blue-600 dark:text-neutral-400">
+              <li><a href="#features" className="hover:text-blue-800 dark:hover:text-white">Features</a></li>
+              <li><a href="#how-it-works" className="hover:text-blue-800 dark:hover:text-white">How it works</a></li>
+              <li><a href="#testimonials" className="hover:text-blue-800 dark:hover:text-white">Testimonials</a></li>
             </ul>
           </div>
           <div>
             <h3 className="text-sm font-medium">Company</h3>
-            <ul className="mt-4 space-y-2 text-sm text-blue-400 dark:text-blue-100">
-              <li><a href="#" className="hover:text-blue-400">About</a></li>
-              <li><a href="#" className="hover:text-blue-400">Privacy</a></li>
-              <li><a href="#" className="hover:text-blue-400">Terms</a></li>
+            <ul className="mt-4 space-y-2 text-sm text-blue-600 dark:text-neutral-400">
+              <li><a href="#top" className="hover:text-blue-800 dark:hover:text-white">About</a></li>
+              <li><a href="#top" className="hover:text-blue-800 dark:hover:text-white">Privacy</a></li>
+              <li><a href="#top" className="hover:text-blue-800 dark:hover:text-white">Terms</a></li>
             </ul>
           </div>
           <div>
             <h3 className="text-sm font-medium">Contact</h3>
-            <ul className="mt-4 space-y-3 text-sm text-blue-400 dark:text-blue-100">
+            <ul className="mt-4 space-y-3 text-sm text-blue-600 dark:text-neutral-400">
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-blue-400" />
-                <a href="mailto:support@symptomai.com" className="hover:text-blue-400">support@symptomai.com</a>
+                <Mail className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <a href="mailto:support@symptomai.com" className="hover:text-blue-800 dark:hover:text-white">support@symptomai.com</a>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-blue-400" />
-                <a href="tel:+250788123456" className="hover:text-blue-400">+250 788 123 456</a>
+                <Phone className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <a href="tel:+250788123456" className="hover:text-blue-800 dark:hover:text-white">+250 788 123 456</a>
               </li>
               <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-blue-400" />
+                <MapPin className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 <span>Kigali, Rwanda</span>
               </li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-blue-50 dark:border-blue-800">
-          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-5 text-xs text-blue-400 dark:text-blue-200 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-blue-100 dark:border-neutral-800">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-5 text-xs text-blue-500 dark:text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} SymptomAI. Educational use only.</p>
             <p>Not for emergencies. Call local emergency services if you need urgent help.</p>
           </div>
