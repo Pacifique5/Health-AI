@@ -76,7 +76,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-neutral-950 flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-transparent p-4">
       
       {/* Theme Toggle */}
       <div className="absolute top-4 right-4 z-50">
@@ -110,7 +110,7 @@ export default function LoginPage() {
           {/* Feature Highlights */}
           <div className="space-y-4 pt-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-50 bg-white text-blue-400">
+              <div className="glass-strong flex h-10 w-10 items-center justify-center rounded-lg text-blue-600">
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
@@ -119,7 +119,7 @@ export default function LoginPage() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-50 bg-white text-blue-400">
+              <div className="glass-strong flex h-10 w-10 items-center justify-center rounded-lg text-blue-600">
                 <Shield className="h-5 w-5" />
               </div>
               <div>
@@ -128,7 +128,7 @@ export default function LoginPage() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-50 bg-white text-blue-400">
+              <div className="glass-strong flex h-10 w-10 items-center justify-center rounded-lg text-blue-600">
                 <Heart className="h-5 w-5" />
               </div>
               <div>
@@ -141,7 +141,7 @@ export default function LoginPage() {
 
         {/* Right Side - Login Form */}
         <div className="w-full">
-          <div className="rounded-2xl border border-blue-50 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-10">
+          <div className="glass rounded-3xl p-8 sm:p-10">
             {/* Mobile Logo */}
             <Link href="/" className="lg:hidden flex items-center gap-2 mb-6 group">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white">

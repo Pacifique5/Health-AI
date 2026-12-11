@@ -100,7 +100,7 @@ export default function SignupPage() {
   const strength = passwordStrength(password);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-neutral-950 flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-transparent p-4">
       
       {/* Theme Toggle */}
       <div className="absolute top-4 right-4 z-50">
@@ -159,7 +159,7 @@ export default function SignupPage() {
 
         {/* Right Side - Signup Form */}
         <div className="w-full">
-          <div className="rounded-2xl border border-blue-50 bg-white p-8 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-10">
+          <div className="glass rounded-3xl p-8 sm:p-10">
             {/* Mobile Logo */}
             <Link href="/" className="lg:hidden flex items-center gap-2 mb-6 group">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white">
@@ -194,7 +194,7 @@ export default function SignupPage() {
                   <input
                     type="text"
                     required
-                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white text-blue-800 outline-none transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white/50 text-blue-900 outline-none backdrop-blur-md transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-100"
                     placeholder="johndoe"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
@@ -215,7 +215,7 @@ export default function SignupPage() {
                   <input
                     type="email"
                     required
-                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white text-blue-800 outline-none transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white/50 text-blue-900 outline-none backdrop-blur-md transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-100"
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -235,7 +235,7 @@ export default function SignupPage() {
                   <input
                     type={showPassword ? "text" : "password"}
                     required
-                    className="w-full pl-12 pr-12 py-3 rounded-xl border border-blue-200 bg-white text-blue-800 outline-none transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                    className="w-full pl-12 pr-12 py-3 rounded-xl border border-blue-200 bg-white/50 text-blue-900 outline-none backdrop-blur-md transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-100"
                     placeholder="Create a strong password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -279,7 +279,7 @@ export default function SignupPage() {
                   <input
                     type={showConfirmPassword ? "text" : "password"}
                     required
-                    className="w-full pl-12 pr-12 py-3 rounded-xl border border-blue-200 bg-white text-blue-800 outline-none transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+                    className="w-full pl-12 pr-12 py-3 rounded-xl border border-blue-200 bg-white/50 text-blue-900 outline-none backdrop-blur-md transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-100"
                     placeholder="Confirm your password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}

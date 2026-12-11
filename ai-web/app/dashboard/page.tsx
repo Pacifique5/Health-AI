@@ -3,7 +3,6 @@
 import {
   Activity,
   AlertTriangle,
-  Bot,
   Clock,
   Heart,
   MapPin,
@@ -484,13 +483,10 @@ We typically respond within 24 hours during business days.
   if (!isAuth) return null;
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-white dark:bg-neutral-950">
-      {/* Left Sidebar - Conversations */}
-      <aside className="relative flex w-72 flex-col border-r border-blue-100 bg-white px-4 py-5 text-blue-800 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 h-screen overflow-y-auto">
+    <div className="flex h-screen w-full overflow-hidden bg-transparent">
+      <aside className="glass relative flex h-screen w-72 flex-col overflow-y-auto border-y-0 border-l-0 px-4 py-5 text-blue-900 dark:text-slate-100">
         <div className="mb-5 flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
-            <Bot className="h-5 w-5" />
-          </span>
+          <img src="/assistant.jpg" alt="" className="h-9 w-9 rounded-lg object-cover" />
           <div>
             <p className="text-sm font-semibold leading-none">SymptomAI</p>
             <p className="mt-1 text-xs text-blue-500 dark:text-neutral-400">Conversations</p>
@@ -549,7 +545,7 @@ We typically respond within 24 hours during business days.
 
           {/* Profile Dropdown Menu */}
           {showProfileDropdown && (
-            <div className="absolute bottom-full left-0 right-0 mb-2 animate-scale-in rounded-xl border border-blue-100 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900">
+            <div className="glass absolute bottom-full left-0 right-0 mb-2 animate-scale-in rounded-xl shadow-lg">
               <div className="p-2 space-y-1">
                 <button
                   onClick={() => {
@@ -599,8 +595,8 @@ We typically respond within 24 hours during business days.
       </aside>
 
       {/* Main Chat Area */}
-      <main className="relative flex-1 flex flex-col min-h-0 overflow-hidden bg-white dark:bg-neutral-950">
-        <header className="relative z-20 flex h-16 flex-shrink-0 items-center justify-between border-b border-blue-100 bg-white px-5 dark:border-neutral-800 dark:bg-neutral-950">
+      <main className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-transparent">
+        <header className="glass relative z-20 flex h-16 flex-shrink-0 items-center justify-between border-x-0 border-t-0 px-5">
           <div>
             <h1 className="text-base font-semibold text-blue-900 dark:text-white">Symptom check</h1>
             <p className="text-xs text-blue-500 dark:text-neutral-400">Guidance, not a diagnosis</p>
@@ -628,11 +624,17 @@ We typically respond within 24 hours during business days.
         {/* Chat Messages - Scrollable area */}
         <section className="flex-1 min-h-0 relative z-10 overflow-y-auto p-6">
           {/* Welcome screen - ALWAYS at the top, visible when scrolling up */}
-          <div className="mx-auto mb-8 max-w-3xl animate-fade-up">
+          <div className="glass mx-auto mb-8 flex max-w-3xl animate-fade-up flex-col gap-5 rounded-3xl p-6 sm:flex-row sm:items-center">
+            <img
+              src="/assistant.jpg"
+              alt=""
+              className="h-24 w-24 shrink-0 animate-float rounded-3xl object-cover ring-4 ring-white/70 dark:ring-white/10"
+            />
+            <div>
             <h2 className="text-2xl font-semibold tracking-tight text-blue-900 dark:text-white">
               How can we help today?
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-blue-600 dark:text-neutral-300">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-blue-600 dark:text-slate-300">
               Describe a symptom in your own words, or start from one of the shortcuts below.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -640,13 +642,14 @@ We typically respond within 24 hours during business days.
                 <button
                   key={action.text}
                   type="button"
-                  className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-2 text-sm text-blue-700 transition hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-500 dark:hover:bg-neutral-800"
+                  className="glass-strong inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-blue-800 transition hover:-translate-y-0.5 dark:text-slate-100"
                   onClick={() => handleQuickAction(action.text)}
                 >
                   <action.icon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                   {action.text}
                 </button>
               ))}
+            </div>
             </div>
           </div>
 
@@ -668,17 +671,13 @@ We typically respond within 24 hours during business days.
                     }`}
                     style={{ animationDelay: `${index * 50}ms` }}
                   >
-                    <div
-                      className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${
-                        message.role === "user"
-                          ? "bg-blue-600 text-white"
-                          : "border border-blue-100 bg-blue-50 text-blue-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-blue-300"
-                      }`}
-                    >
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full">
                       {message.role === "user" ? (
-                        <User className="h-4 w-4" />
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white">
+                          <User className="h-4 w-4" />
+                        </span>
                       ) : (
-                        <Bot className="h-4 w-4" />
+                        <img src="/assistant.jpg" alt="" className="h-8 w-8 object-cover" />
                       )}
                     </div>
                     <div className={`flex-1 ${message.role === "user" ? "text-right" : "text-left"}`}>
@@ -686,7 +685,7 @@ We typically respond within 24 hours during business days.
                         className={`inline-block max-w-2xl px-4 py-3 text-sm leading-6 ${
                           message.role === "user"
                             ? "rounded-2xl rounded-br-md bg-blue-600 text-white"
-                            : "rounded-2xl rounded-bl-md border border-blue-100 bg-white text-blue-800 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
+                            : "glass-strong rounded-2xl rounded-bl-md text-blue-900 dark:text-slate-100"
                         }`}
                       >
                         <p className="whitespace-pre-wrap text-base leading-relaxed font-medium">{message.content}</p>
@@ -753,9 +752,7 @@ We typically respond within 24 hours during business days.
 
           {isTyping && (
             <div className="mx-auto mt-6 flex max-w-3xl items-start gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white">
-                  <Bot className="h-4 w-4" />
-                </div>
+                <img src="/assistant.jpg" alt="" className="h-8 w-8 rounded-full object-cover" />
                 <div className="rounded-2xl border border-white/20 dark:border-neutral-700 bg-white/80 dark:bg-neutral-900/80 p-4 shadow-lg backdrop-blur-sm">
                   <div className="flex gap-1">
                     <span className="h-2 w-2 animate-bounce rounded-full bg-blue-400" />
@@ -770,7 +767,7 @@ We typically respond within 24 hours during business days.
         </section>
 
         {/* Input Footer - Fixed at bottom */}
-        <footer className="relative z-20 mt-auto flex-shrink-0 border-t border-blue-100 bg-white dark:border-neutral-800 dark:bg-neutral-950">
+        <footer className="glass relative z-20 mt-auto flex-shrink-0 border-x-0 border-b-0">
             <div className="px-4 pt-4 pb-1">
               <form onSubmit={handleSubmit} className="mx-auto flex max-w-3xl gap-2">
                 <div className="relative flex-1">
@@ -817,7 +814,7 @@ We typically respond within 24 hours during business days.
               </button>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-blue-100 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-900">
+            <div className="glass space-y-4 rounded-3xl p-6 shadow-xl">
               <div className="rounded-lg border-l-4 border-red-500 bg-red-50 p-4 text-sm text-red-800 dark:bg-red-950/40 dark:text-red-100">
                 <p className="font-semibold mb-2 flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4" />

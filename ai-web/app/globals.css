@@ -10,6 +10,11 @@
 
   body {
     @apply antialiased;
+    background-color: #d5e6f7;
+  }
+
+  .dark body {
+    background-color: #1a2636;
   }
 
   .dark {
@@ -18,12 +23,20 @@
 }
 
 @layer utilities {
+  .glass {
+    @apply border border-white/70 bg-white/80 text-blue-900 shadow-[0_10px_40px_rgba(37,99,235,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-100 dark:shadow-none;
+  }
+
+  .glass-strong {
+    @apply border border-white/80 bg-white/90 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/80;
+  }
+
   .bg-theme-primary {
-    @apply bg-white dark:bg-neutral-950;
+    @apply bg-white/50 dark:bg-slate-900/50;
   }
 
   .bg-theme-card {
-    @apply bg-white dark:bg-neutral-900;
+    @apply bg-white/60 backdrop-blur-xl dark:bg-slate-900/60;
   }
 
   .text-theme-primary {

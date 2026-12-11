@@ -21,9 +21,16 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="h-full">
       <body
-        className={`${inter.className} antialiased bg-white text-blue-800 dark:bg-neutral-950 dark:text-neutral-100`}
+        className={`${inter.className} antialiased text-blue-900 dark:text-slate-100`}
         suppressHydrationWarning
       >
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: "url(/bg-wash.jpg)" }}
+          />
+          <div className="absolute inset-0 bg-white/20 dark:bg-slate-950/75" />
+        </div>
         <ThemeProvider>
           {children}
         </ThemeProvider>
