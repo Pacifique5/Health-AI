@@ -104,29 +104,29 @@ export default function LandingPage() {
       role: "Healthcare professional",
       content:
         "Useful for a first pass. The treatment notes and confidence score make the suggestion easier to explain to a patient.",
-      avatar: "KT",
+      image: "/avatar-tressor.jpg",
     },
     {
       name: "Prof. Muneza Peter",
       role: "Regular user",
       content:
         "I described symptoms the way I would to a friend. It pointed me toward the right kind of care instead of a long list of possibilities.",
-      avatar: "MP",
+      image: "/avatar-peter.jpg",
     },
     {
       name: "Mr. Karekezi Rodriguez",
       role: "Medical consultant",
       content:
         "The symptom weighting is the part I trust. It does not pretend to be a diagnosis, and it says so clearly.",
-      avatar: "KR",
+      image: "/avatar-rodriguez.jpg",
     },
   ];
 
   const team = [
-    { name: "Mugisha Pacifique", role: "Lead developer", avatar: "MP", bio: "Full-stack and AI" },
-    { name: "Ruyange Arnold", role: "Backend engineer", avatar: "RA", bio: "Systems and data" },
-    { name: "Nyumbayire Laurent", role: "Frontend developer", avatar: "NL", bio: "Interface design" },
-    { name: "Mbabazi Christopher", role: "Product manager", avatar: "MC", bio: "Healthcare product" },
+    { name: "Mugisha Pacifique", role: "Lead developer", image: "/avatar-pacifique.jpg", bio: "Full-stack and AI" },
+    { name: "Ruyange Arnold", role: "Backend engineer", image: "/avatar-arnold.jpg", bio: "Systems and data" },
+    { name: "Nyumbayire Laurent", role: "Frontend developer", image: "/avatar-laurent.jpg", bio: "Interface design" },
+    { name: "Mbabazi Christopher", role: "Product manager", image: "/avatar-christopher.jpg", bio: "Healthcare product" },
   ];
 
   const steps = [
@@ -267,10 +267,10 @@ export default function LandingPage() {
           {[stats.slice(0, 2), stats.slice(2)].map((row, rowIndex) => (
             <div
               key={rowIndex}
-              className={`flex w-max gap-4 px-6 ${rowIndex === 0 ? "drift-left" : "drift-right mt-4"}`}
+              className={`mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 sm:w-max sm:max-w-none sm:flex-row sm:px-0 ${rowIndex === 0 ? "sm:drift-left" : "mt-4 sm:drift-right"}`}
             >
               {row.map((stat) => (
-                <article key={stat.label} className="glass flex w-[58vw] shrink-0 flex-col rounded-3xl p-6">
+                <article key={stat.label} className="glass flex w-full shrink-0 flex-col rounded-3xl p-6 sm:w-[min(34rem,calc((100vw-4rem)/2))]">
                   <p className="text-4xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
                   <h3 className="mt-3 text-lg font-medium">{stat.label}</h3>
                   <p className="mt-2 flex-1 text-sm leading-6 text-blue-700 dark:text-slate-300">{stat.detail}</p>
@@ -365,9 +365,7 @@ export default function LandingPage() {
                     “{item.content}”
                   </blockquote>
                   <figcaption className="mt-6 flex items-center gap-3 border-t border-white/60 pt-5 dark:border-white/10">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-xs font-medium text-white">
-                      {item.avatar}
-                    </span>
+                    <img src={item.image} alt="" className="h-11 w-11 rounded-full object-cover" />
                     <span>
                       <span className="block text-sm font-medium">{item.name}</span>
                       <span className="block text-xs text-blue-500 dark:text-neutral-400">{item.role}</span>
@@ -388,9 +386,7 @@ export default function LandingPage() {
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {team.map((member) => (
                 <article key={member.name} className="glass rounded-3xl p-6 transition duration-300 hover:-translate-y-1">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-sm font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-                    {member.avatar}
-                  </span>
+                  <img src={member.image} alt="" className="h-16 w-16 rounded-full object-cover" />
                   <h3 className="mt-4 text-base font-medium">{member.name}</h3>
                   <p className="mt-1 text-sm text-blue-600 dark:text-blue-400">{member.role}</p>
                   <p className="mt-3 text-sm text-blue-500 dark:text-neutral-400">{member.bio}</p>
