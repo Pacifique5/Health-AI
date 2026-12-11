@@ -270,7 +270,7 @@ export default function LandingPage() {
               className={`mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 sm:w-max sm:max-w-none sm:flex-row sm:px-0 ${rowIndex === 0 ? "sm:drift-left" : "mt-4 sm:drift-right"}`}
             >
               {row.map((stat) => (
-                <article key={stat.label} className="glass flex w-full shrink-0 flex-col rounded-3xl p-6 sm:w-[min(34rem,calc((100vw-4rem)/2))]">
+                <article key={stat.label} className="glass flex w-full shrink-0 flex-col rounded-3xl p-6 sm:w-[min(30rem,36vw)]">
                   <p className="text-4xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
                   <h3 className="mt-3 text-lg font-medium">{stat.label}</h3>
                   <p className="mt-2 flex-1 text-sm leading-6 text-blue-700 dark:text-slate-300">{stat.detail}</p>

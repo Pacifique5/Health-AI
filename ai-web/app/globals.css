@@ -67,20 +67,20 @@
 @keyframes driftLeft {
   0%,
   100% {
-    transform: translateX(0);
+    transform: translateX(calc(50vw - 50% - 1.5rem));
   }
   50% {
-    transform: translateX(min(-4.5rem, calc(-50vw + 50% + 1.5rem)));
+    transform: translateX(calc(-50vw + 50% + 1.5rem));
   }
 }
 
 @keyframes driftRight {
   0%,
   100% {
-    transform: translateX(0);
+    transform: translateX(calc(-50vw + 50% + 1.5rem));
   }
   50% {
-    transform: translateX(max(4.5rem, calc(50vw - 50% - 1.5rem)));
+    transform: translateX(calc(50vw - 50% - 1.5rem));
   }
 }
 
