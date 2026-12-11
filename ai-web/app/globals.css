@@ -54,4 +54,39 @@
   .border-theme {
     @apply border-blue-100 dark:border-neutral-700;
   }
+
+  .drift-left {
+    animation: driftLeft 18s ease-in-out infinite;
+  }
+
+  .drift-right {
+    animation: driftRight 18s ease-in-out infinite;
+  }
+}
+
+@keyframes driftLeft {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(calc(-100% + 100vw - 3rem));
+  }
+}
+
+@keyframes driftRight {
+  0%,
+  100% {
+    transform: translateX(calc(-100% + 100vw - 3rem));
+  }
+  50% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-left,
+  .drift-right {
+    animation: none;
+  }
 }

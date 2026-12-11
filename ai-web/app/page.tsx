@@ -263,22 +263,27 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 pb-8 pt-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {stats.map((stat) => (
-              <article key={stat.label} className="glass flex flex-col rounded-3xl p-6">
-                <p className="text-4xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
-                <h3 className="mt-3 text-lg font-medium">{stat.label}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-blue-700 dark:text-slate-300">{stat.detail}</p>
-                <div className="mt-6 flex items-center gap-3 border-t border-white/60 pt-5 dark:border-white/10">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-                    <stat.icon className="h-4 w-4" />
-                  </span>
-                  <span className="text-sm text-blue-600 dark:text-slate-300">{stat.note}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+        <section className="overflow-hidden pb-8 pt-4">
+          {[stats.slice(0, 2), stats.slice(2)].map((row, rowIndex) => (
+            <div
+              key={rowIndex}
+              className={`flex w-max gap-4 px-6 ${rowIndex === 0 ? "drift-left" : "drift-right mt-4"}`}
+            >
+              {row.map((stat) => (
+                <article key={stat.label} className="glass flex w-[58vw] shrink-0 flex-col rounded-3xl p-6">
+                  <p className="text-4xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
+                  <h3 className="mt-3 text-lg font-medium">{stat.label}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-blue-700 dark:text-slate-300">{stat.detail}</p>
+                  <div className="mt-6 flex items-center gap-3 border-t border-white/60 pt-5 dark:border-white/10">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                      <stat.icon className="h-4 w-4" />
+                    </span>
+                    <span className="text-sm text-blue-600 dark:text-slate-300">{stat.note}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ))}
         </section>
 
         <section id="features">
