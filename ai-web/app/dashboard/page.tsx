@@ -12,6 +12,7 @@ import {
   Sparkles,
   User,
   Send,
+  Menu,
   X,
   Settings,
   Download,
@@ -123,6 +124,7 @@ export default function DashboardPage() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [userInfo, setUserInfo] = useState<{username: string, email: string} | null>(null);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showQuickActionModal, setShowQuickActionModal] = useState(false);
@@ -242,6 +244,7 @@ export default function DashboardPage() {
     setConversations((prev) => [newConv, ...prev]);
     setActiveConversationId(newId);
     setMessages([]);
+    setSidebarOpen(false);
   };
 
   const selectConversation = (id: string) => {
@@ -249,6 +252,7 @@ export default function DashboardPage() {
     if (!conversation) return;
     setActiveConversationId(id);
     setMessages(conversation.messages);
+    setSidebarOpen(false);
   };
 
   const sendMessage = async (content: string) => {
@@ -484,7 +488,15 @@ We typically respond within 24 hours during business days.
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-transparent">
-      <aside className="glass relative flex h-screen w-72 flex-col overflow-y-auto border-y-0 border-l-0 px-4 py-5 text-blue-900 dark:text-slate-100">
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="fixed inset-0 z-30 bg-neutral-950/40 lg:hidden"
+          aria-label="Close conversations"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+      <aside className={`glass fixed inset-y-0 left-0 z-40 flex h-screen w-72 max-w-[85vw] flex-col overflow-y-auto border-y-0 border-l-0 px-4 py-5 text-blue-900 transition-transform duration-200 dark:text-slate-100 lg:static lg:z-auto lg:max-w-none lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="mb-5 flex items-center gap-2.5">
           <img src="/assistant.jpg" alt="" className="h-9 w-9 rounded-lg object-cover" />
           <div>
@@ -596,12 +608,22 @@ We typically respond within 24 hours during business days.
 
       {/* Main Chat Area */}
       <main className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-transparent">
-        <header className="glass relative z-20 flex h-16 flex-shrink-0 items-center justify-between border-x-0 border-t-0 px-5">
-          <div>
-            <h1 className="text-base font-semibold text-blue-900 dark:text-white">Symptom check</h1>
-            <p className="text-xs text-blue-500 dark:text-neutral-400">Guidance, not a diagnosis</p>
+        <header className="glass relative z-20 flex h-16 flex-shrink-0 items-center justify-between gap-3 border-x-0 border-t-0 px-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2">
+            <button
+              type="button"
+              className="rounded-lg p-2 text-blue-700 lg:hidden dark:text-slate-100"
+              aria-label="Open conversations"
+              onClick={() => setSidebarOpen(true)}
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="min-w-0">
+              <h1 className="truncate text-base font-semibold text-blue-900 dark:text-white">Symptom check</h1>
+              <p className="truncate text-xs text-blue-500 dark:text-neutral-400">Guidance, not a diagnosis</p>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle />
             {messages.length > 0 && (
               <Button onClick={handleExportChat} variant="outline" className="h-9 px-3">
@@ -622,7 +644,7 @@ We typically respond within 24 hours during business days.
         </header>
 
         {/* Chat Messages - Scrollable area */}
-        <section className="flex-1 min-h-0 relative z-10 overflow-y-auto p-6">
+        <section className="relative z-10 min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
           {/* Welcome screen - ALWAYS at the top, visible when scrolling up */}
           <div className="glass mx-auto mb-8 flex max-w-3xl animate-fade-up flex-col gap-5 rounded-3xl p-6 sm:flex-row sm:items-center">
             <img
@@ -682,7 +704,7 @@ We typically respond within 24 hours during business days.
                     </div>
                     <div className={`flex-1 ${message.role === "user" ? "text-right" : "text-left"}`}>
                       <div
-                        className={`inline-block max-w-2xl px-4 py-3 text-sm leading-6 ${
+                        className={`inline-block max-w-full px-4 py-3 text-sm leading-6 sm:max-w-2xl ${
                           message.role === "user"
                             ? "rounded-2xl rounded-br-md bg-blue-600 text-white"
                             : "glass-strong rounded-2xl rounded-bl-md text-blue-900 dark:text-slate-100"
@@ -770,7 +792,7 @@ We typically respond within 24 hours during business days.
         <footer className="glass relative z-20 mt-auto flex-shrink-0 border-x-0 border-b-0">
             <div className="px-4 pt-4 pb-1">
               <form onSubmit={handleSubmit} className="mx-auto flex max-w-3xl gap-2">
-                <div className="relative flex-1">
+                <div className="relative min-w-0 flex-1">
                   <Input
                     value={input}
                     onChange={(event) => setInput(event.target.value)}

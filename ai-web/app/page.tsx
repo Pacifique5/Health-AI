@@ -152,6 +152,20 @@ export default function LandingPage() {
 
   const goToApp = () => router.push(isAuthenticated ? "/dashboard" : "/signup");
 
+  const renderStat = (stat: (typeof stats)[number], className = "") => (
+    <article key={stat.label} className={`glass flex shrink-0 flex-col rounded-3xl p-6 ${className}`}>
+      <p className="text-4xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
+      <h3 className="mt-3 text-lg font-medium">{stat.label}</h3>
+      <p className="mt-2 flex-1 text-sm leading-6 text-blue-700 dark:text-slate-300">{stat.detail}</p>
+      <div className="mt-6 flex items-center gap-3 border-t border-white/60 pt-5 dark:border-white/10">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+          <stat.icon className="h-4 w-4" />
+        </span>
+        <span className="text-sm text-blue-600 dark:text-slate-300">{stat.note}</span>
+      </div>
+    </article>
+  );
+
   return (
     <div className="min-h-screen bg-transparent text-blue-900 dark:text-slate-100">
       <header className="sticky top-4 z-50 px-4">
@@ -161,7 +175,7 @@ export default function LandingPage() {
             <span className="hidden text-sm font-semibold tracking-tight sm:inline">SymptomAI</span>
           </a>
 
-          <nav className="hidden items-center gap-5 md:flex">
+          <nav className="hidden items-center gap-5 lg:flex">
             <a href="#features" className="text-sm text-blue-700 transition hover:text-blue-900 dark:text-slate-200 dark:hover:text-white">
               Features
             </a>
@@ -173,7 +187,7 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="hidden items-center gap-1.5 md:flex">
+          <div className="hidden items-center gap-1.5 lg:flex">
             <ThemeToggle />
             <Button
               onClick={() => router.push(isAuthenticated ? "/dashboard" : "/login")}
@@ -187,17 +201,20 @@ export default function LandingPage() {
             </Button>
           </div>
 
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="mr-1 rounded-full p-2 text-blue-700 hover:bg-blue-50 md:hidden dark:text-slate-100 dark:hover:bg-slate-800"
-            aria-label="Open menu"
-          >
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-1 lg:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="mr-1 rounded-full p-2 text-blue-700 hover:bg-blue-50 dark:text-slate-100 dark:hover:bg-slate-800"
+              aria-label="Open menu"
+            >
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {isMenuOpen && (
-          <div className="glass mx-auto mt-2 max-w-3xl animate-fade-in rounded-3xl px-5 py-4 md:hidden">
+          <div className="glass mx-auto mt-2 max-w-3xl animate-fade-in rounded-3xl px-5 py-4 lg:hidden">
             <div className="flex flex-col gap-3 text-sm">
               <a href="#features" onClick={() => setIsMenuOpen(false)}>Features</a>
               <a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>How it works</a>
@@ -220,10 +237,10 @@ export default function LandingPage() {
       </header>
 
       <main id="top">
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-16 lg:grid-cols-2 lg:pt-24">
-          <div className="glass animate-fade-up rounded-3xl p-8">
+        <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-12 pt-10 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-16 lg:grid-cols-2 lg:pt-24">
+          <div className="glass animate-fade-up rounded-3xl p-6 sm:p-8">
             <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Health guidance, clearly explained</p>
-            <h1 className="mt-3 max-w-xl text-4xl font-semibold tracking-tight text-blue-900 sm:text-5xl dark:text-white">
+            <h1 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight text-blue-900 sm:text-5xl dark:text-white">
               Your AI health companion
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-blue-600 dark:text-neutral-300">
@@ -263,34 +280,27 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="overflow-hidden pb-8 pt-4">
-          {[stats.slice(0, 2), stats.slice(2)].map((row, rowIndex) => (
-            <div
-              key={rowIndex}
-              className={`mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 sm:w-max sm:max-w-none sm:flex-row sm:px-0 ${rowIndex === 0 ? "sm:drift-left" : "mt-4 sm:drift-right"}`}
-            >
-              {row.map((stat) => (
-                <article key={stat.label} className="glass flex w-full shrink-0 flex-col rounded-3xl p-6 sm:w-[min(30rem,36vw)]">
-                  <p className="text-4xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
-                  <h3 className="mt-3 text-lg font-medium">{stat.label}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-blue-700 dark:text-slate-300">{stat.detail}</p>
-                  <div className="mt-6 flex items-center gap-3 border-t border-white/60 pt-5 dark:border-white/10">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
-                      <stat.icon className="h-4 w-4" />
-                    </span>
-                    <span className="text-sm text-blue-600 dark:text-slate-300">{stat.note}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ))}
+        <section className="pb-8 pt-4">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 xl:hidden">
+            {stats.map((stat) => renderStat(stat, "w-full"))}
+          </div>
+          <div className="hidden overflow-hidden xl:block">
+            {[stats.slice(0, 2), stats.slice(2)].map((row, rowIndex) => (
+              <div
+                key={rowIndex}
+                className={`mx-auto flex w-max gap-4 ${rowIndex === 0 ? "drift-left" : "drift-right mt-4"}`}
+              >
+                {row.map((stat) => renderStat(stat, "w-[min(30rem,34vw)]"))}
+              </div>
+            ))}
+          </div>
         </section>
 
         <section id="features">
-          <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="max-w-2xl">
               <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Features</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">What you get from a check</h2>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl text-blue-900 dark:text-white">What you get from a check</h2>
               <p className="mt-3 text-base leading-relaxed text-blue-600 dark:text-neutral-300">
                 A short conversation, then a result you can actually use.
               </p>
@@ -319,13 +329,13 @@ export default function LandingPage() {
         </section>
 
         <section id="how-it-works" className="border-t border-white/40 dark:border-white/10">
-          <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="max-w-2xl">
               <p className="text-sm font-medium text-blue-600 dark:text-blue-400">How it works</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">Three steps, then a clear answer</h2>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl text-blue-900 dark:text-white">Three steps, then a clear answer</h2>
             </div>
-            <ol className="relative mt-12 grid gap-8 md:grid-cols-3">
-              <div className="absolute left-0 right-0 top-5 hidden h-px bg-white/70 md:block dark:bg-white/15" />
+            <ol className="relative mt-12 grid gap-8 lg:grid-cols-3">
+              <div className="absolute left-0 right-0 top-5 hidden h-px bg-white/70 lg:block dark:bg-white/15" />
               {steps.map((step) => (
                 <li key={step.step} className="relative">
                   <div className="flex items-center gap-3">
@@ -343,11 +353,11 @@ export default function LandingPage() {
         </section>
 
         <section id="testimonials" className="border-t border-white/40 dark:border-white/10">
-          <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Testimonials</p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">What people say</h2>
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl text-blue-900 dark:text-white">What people say</h2>
               </div>
               <div className="flex gap-0.5 text-blue-600 dark:text-blue-400">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -355,7 +365,7 @@ export default function LandingPage() {
                 ))}
               </div>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {testimonials.map((item) => (
                 <figure
                   key={item.name}
@@ -378,10 +388,10 @@ export default function LandingPage() {
         </section>
 
         <section className="border-t border-white/40 dark:border-white/10">
-          <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="max-w-2xl">
               <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Team</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">The people behind SymptomAI</h2>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl text-blue-900 dark:text-white">The people behind SymptomAI</h2>
             </div>
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {team.map((member) => (
@@ -397,10 +407,10 @@ export default function LandingPage() {
         </section>
 
         <section className="border-t border-white/40 dark:border-white/10">
-          <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-blue-600/80 px-8 py-10 text-white shadow-lg backdrop-blur-xl sm:px-12 md:flex-row md:items-center dark:bg-slate-900/60 dark:text-slate-100 dark:ring-1 dark:ring-white/10">
               <div className="max-w-xl">
-                <h2 className="text-3xl font-semibold tracking-tight">Ready when you are</h2>
+                <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Ready when you are</h2>
                 <p className="mt-3 text-base text-blue-50 dark:text-neutral-300">
                   Start a check in a few sentences. If something feels urgent, contact emergency services instead.
                 </p>
@@ -423,7 +433,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="glass border-x-0 border-b-0">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
               <img src="/assistant.jpg" alt="" className="h-9 w-9 rounded-xl object-cover ring-2 ring-white/80" />
@@ -454,7 +464,7 @@ export default function LandingPage() {
             <ul className="mt-4 space-y-3 text-sm text-blue-600 dark:text-neutral-400">
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                <a href="mailto:support@symptomai.com" className="hover:text-blue-800 dark:hover:text-white">support@symptomai.com</a>
+                <a href="mailto:support@symptomai.com" className="min-w-0 break-words hover:text-blue-800 dark:hover:text-white">support@symptomai.com</a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-blue-600 dark:text-blue-400" />
