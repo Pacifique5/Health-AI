@@ -132,42 +132,42 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-transparent text-blue-900 dark:text-slate-100">
-      <header className="glass sticky top-0 z-50 border-x-0 border-t-0">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
-          <a href="#top" className="flex items-center gap-2.5">
-            <img src="/assistant.jpg" alt="" className="h-9 w-9 rounded-xl object-cover ring-2 ring-white/80" />
-            <span className="text-base font-semibold tracking-tight">SymptomAI</span>
+      <header className="sticky top-4 z-50 px-4">
+        <div className="glass mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 rounded-full px-2 shadow-lg sm:px-3">
+          <a href="#top" className="flex shrink-0 items-center gap-2 pl-1">
+            <img src="/assistant.jpg" alt="" className="h-9 w-9 rounded-full object-cover" />
+            <span className="hidden text-sm font-semibold tracking-tight sm:inline">SymptomAI</span>
           </a>
 
-          <nav className="hidden items-center gap-8 md:flex">
-            <a href="#features" className="text-sm text-blue-600 transition hover:text-blue-800 dark:text-neutral-300 dark:hover:text-white">
+          <nav className="hidden items-center gap-5 md:flex">
+            <a href="#features" className="text-sm text-blue-700 transition hover:text-blue-900 dark:text-slate-200 dark:hover:text-white">
               Features
             </a>
-            <a href="#how-it-works" className="text-sm text-blue-600 transition hover:text-blue-800 dark:text-neutral-300 dark:hover:text-white">
+            <a href="#how-it-works" className="text-sm text-blue-700 transition hover:text-blue-900 dark:text-slate-200 dark:hover:text-white">
               How it works
             </a>
-            <a href="#testimonials" className="text-sm text-blue-600 transition hover:text-blue-800 dark:text-neutral-300 dark:hover:text-white">
+            <a href="#testimonials" className="text-sm text-blue-700 transition hover:text-blue-900 dark:text-slate-200 dark:hover:text-white">
               Testimonials
             </a>
           </nav>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-1.5 md:flex">
             <ThemeToggle />
             <Button
               onClick={() => router.push(isAuthenticated ? "/dashboard" : "/login")}
-              variant="outline"
-              className="h-9 px-4"
+              variant="ghost"
+              className="h-9 rounded-full px-3"
             >
               {isAuthenticated ? "Dashboard" : "Log in"}
             </Button>
-            <Button onClick={goToApp} className="h-9 px-4">
+            <Button onClick={goToApp} className="h-9 rounded-full px-4">
               {isAuthenticated ? "Open app" : "Get started"}
             </Button>
           </div>
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="rounded-lg p-2 text-blue-700 hover:bg-blue-50 md:hidden dark:text-neutral-100 dark:hover:bg-neutral-800"
+            className="mr-1 rounded-full p-2 text-blue-700 hover:bg-blue-50 md:hidden dark:text-slate-100 dark:hover:bg-slate-800"
             aria-label="Open menu"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -175,20 +175,20 @@ export default function LandingPage() {
         </div>
 
         {isMenuOpen && (
-          <div className="animate-fade-in border-t border-blue-100 px-6 py-4 md:hidden dark:border-neutral-800">
+          <div className="glass mx-auto mt-2 max-w-3xl animate-fade-in rounded-3xl px-5 py-4 md:hidden">
             <div className="flex flex-col gap-3 text-sm">
               <a href="#features" onClick={() => setIsMenuOpen(false)}>Features</a>
               <a href="#how-it-works" onClick={() => setIsMenuOpen(false)}>How it works</a>
               <a href="#testimonials" onClick={() => setIsMenuOpen(false)}>Testimonials</a>
-              <div className="mt-2 flex gap-2">
+              <div className="mt-1 flex gap-2">
                 <Button
                   variant="outline"
                   onClick={() => router.push(isAuthenticated ? "/dashboard" : "/login")}
-                  className="h-10 flex-1"
+                  className="h-10 flex-1 rounded-full"
                 >
                   {isAuthenticated ? "Dashboard" : "Log in"}
                 </Button>
-                <Button onClick={goToApp} className="h-10 flex-1">
+                <Button onClick={goToApp} className="h-10 flex-1 rounded-full">
                   {isAuthenticated ? "Open app" : "Get started"}
                 </Button>
               </div>
