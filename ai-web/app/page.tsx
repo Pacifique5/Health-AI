@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Activity,
   Shield,
   Clock,
   CheckCircle,
@@ -13,7 +12,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  Zap,
   Star,
   Brain,
   Stethoscope,
@@ -70,10 +68,34 @@ export default function LandingPage() {
   ];
 
   const stats = [
-    { number: "41+", label: "Conditions covered", icon: Activity },
-    { number: "131", label: "Symptoms tracked", icon: Zap },
-    { number: "24/7", label: "Available", icon: Clock },
-    { number: "100%", label: "Kept private", icon: Shield },
+    {
+      number: "41+",
+      label: "Conditions covered",
+      note: "From the condition library",
+      detail: "What you describe is compared with a set of conditions, then the closest matches are shown with a confidence score.",
+      icon: Stethoscope,
+    },
+    {
+      number: "131",
+      label: "Symptoms tracked",
+      note: "Everyday language counts",
+      detail: "Fever, cough, headache, and the details around them are weighted. You do not need medical wording.",
+      icon: Brain,
+    },
+    {
+      number: "24/7",
+      label: "Always available",
+      note: "No appointment needed",
+      detail: "Start a check when symptoms show up. The assistant is here at night, on a weekend, or between visits.",
+      icon: Clock,
+    },
+    {
+      number: "100%",
+      label: "Kept private",
+      note: "Stays on this device",
+      detail: "The conversation is not shared with a third party. It is guidance you can read, then decide what to do next.",
+      icon: Shield,
+    },
   ];
 
   const testimonials = [
@@ -241,18 +263,19 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 pb-16">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <section className="mx-auto max-w-6xl px-6 pb-8 pt-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             {stats.map((stat) => (
-              <article
-                key={stat.label}
-                className="glass rounded-3xl p-5 transition duration-300 hover:-translate-y-1"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm">
-                  <stat.icon className="h-5 w-5" />
-                </span>
-                <p className="mt-5 text-3xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
-                <p className="mt-1 text-sm text-blue-600 dark:text-slate-300">{stat.label}</p>
+              <article key={stat.label} className="glass flex flex-col rounded-3xl p-6">
+                <p className="text-4xl font-semibold tracking-tight text-blue-900 dark:text-white">{stat.number}</p>
+                <h3 className="mt-3 text-lg font-medium">{stat.label}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-blue-700 dark:text-slate-300">{stat.detail}</p>
+                <div className="mt-6 flex items-center gap-3 border-t border-white/60 pt-5 dark:border-white/10">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                    <stat.icon className="h-4 w-4" />
+                  </span>
+                  <span className="text-sm text-blue-600 dark:text-slate-300">{stat.note}</span>
+                </div>
               </article>
             ))}
           </div>
