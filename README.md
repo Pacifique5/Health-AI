@@ -19,51 +19,20 @@ A comprehensive health analysis platform with AI-powered symptom checking, disea
 
 ### Prerequisites
 
-- **Python 3.7+** with pip
-- **Node.js 18+** with npm
-
-### Installation
-
-1. **Clone the repository**
-```bash
-git clone <your-repo-url>
-cd Health-AI
-```
-
-2. **Install Backend Dependencies**
-```bash
-cd backend
-pip install -r requirements.txt
-cd ..
-```
-
-3. **Install Frontend Dependencies**
-```bash
-cd ai-web
-npm install
-cd ..
-```
+- **Docker** with Docker Compose
 
 ### Running the Application
 
-#### Option 1: One-Click Start (Windows)
-Double-click **`start.bat`** in the root directory
+From the project root:
 
-#### Option 2: Manual Start
-
-**Terminal 1 - Backend:**
 ```bash
-cd backend
-python api_server.py
+docker compose up --build
 ```
-Backend runs on: `http://localhost:5000`
 
-**Terminal 2 - Frontend:**
-```bash
-cd ai-web
-npm run dev
-```
-Frontend runs on: `http://localhost:3000`
+On Windows you can also double-click **`start.bat`**, which runs the same command.
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:5000
 
 ### Access the App
 
@@ -105,7 +74,8 @@ Health-AI/
 │   ├── lib/              # Utilities & API
 │   └── package.json      # Node dependencies
 │
-├── start.bat             # Windows startup script
+├── docker-compose.yml    # Backend and frontend
+├── start.bat             # Windows shortcut for docker compose
 └── README.md            # This file
 ```
 
