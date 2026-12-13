@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Mail, Lock, ArrowRight, Eye, EyeOff, Sparkles, Shield, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ThemeToggle from "@/components/ThemeToggle";
+import AuthLayout from "@/components/AuthLayout";
+import { FormField } from "@/components/FormField";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -76,212 +77,81 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-transparent p-4">
-      
-      {/* Theme Toggle */}
-      <div className="absolute top-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
-      
-      <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-8 items-center relative z-10">
-        {/* Left Side - Branding */}
-        <div className="hidden lg:block space-y-6">
-          <Link href="/" className="inline-flex items-center gap-3 group">
-            <img src="/assistant.jpg" alt="" className="h-12 w-12 rounded-xl object-cover ring-2 ring-white/80" />
-            <span className="text-3xl font-semibold text-blue-900 dark:text-white">
-              SymptomAI
-            </span>
-          </Link>
-          
-          <h1 className="text-4xl lg:text-5xl font-bold text-theme-primary leading-tight">
-            Welcome Back to Your
-            <span className="block text-blue-600 dark:text-blue-400">
-              Health Journey
-            </span>
-          </h1>
-          
-          <p className="text-lg text-theme-secondary leading-relaxed">
-            Sign in to access your personalized health insights, track your symptoms, 
-            and get AI-powered recommendations.
-          </p>
-
-          {/* Feature Highlights */}
-          <div className="space-y-4 pt-4">
-            <div className="flex items-center gap-3">
-              <div className="glass-strong flex h-10 w-10 items-center justify-center rounded-lg text-blue-600">
-                <Sparkles className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="font-semibold text-theme-primary">AI-Powered Analysis</div>
-                <div className="text-sm text-theme-secondary">Get instant health insights</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="glass-strong flex h-10 w-10 items-center justify-center rounded-lg text-blue-600">
-                <Shield className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="font-semibold text-theme-primary">100% Secure</div>
-                <div className="text-sm text-theme-secondary">Your data is protected</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="glass-strong flex h-10 w-10 items-center justify-center rounded-lg text-blue-600">
-                <Heart className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="font-semibold text-theme-primary">24/7 Available</div>
-                <div className="text-sm text-theme-secondary">Always here to help</div>
-              </div>
-            </div>
-          </div>
+    <AuthLayout
+      title="Welcome Back to Your"
+      highlight="Health Journey"
+      description="Sign in to access your personalized health insights, track your symptoms, and get AI-powered recommendations."
+      highlights={[
+        { icon: Sparkles, title: "AI-Powered Analysis", detail: "Get instant health insights" },
+        { icon: Shield, title: "100% Secure", detail: "Your data is protected" },
+        { icon: Heart, title: "24/7 Available", detail: "Always here to help" },
+      ]}
+      cardTitle="Sign In"
+      cardSubtitle="Welcome back! Please enter your details."
+      error={error}
+    >
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <FormField
+          label="Email Address"
+          icon={Mail}
+          type="email"
+          required
+          placeholder="you@example.com"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+        <FormField
+          label="Password"
+          icon={Lock}
+          type={showPassword ? "text" : "password"}
+          required
+          placeholder="Enter your password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          trailing={
+            <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Toggle password visibility">
+              {showPassword ? <EyeOff className="h-5 w-5 text-theme-muted" /> : <Eye className="h-5 w-5 text-theme-muted" />}
+            </button>
+          }
+        />
+        <div className="flex items-center justify-between">
+          <label className="flex items-center">
+            <input type="checkbox" className="rounded border-theme text-blue-400 focus:ring-blue-500" />
+            <span className="ml-2 text-sm text-theme-secondary">Remember me</span>
+          </label>
+          <a href="#" className="text-sm font-medium text-blue-400">
+            Forgot password?
+          </a>
         </div>
-
-        {/* Right Side - Login Form */}
-        <div className="w-full">
-          <div className="glass rounded-3xl p-8 sm:p-10">
-            {/* Mobile Logo */}
-            <Link href="/" className="lg:hidden flex items-center gap-2 mb-6 group">
-              <img src="/assistant.jpg" alt="" className="h-10 w-10 rounded-xl object-cover ring-2 ring-white/80" />
-              <span className="text-2xl font-semibold text-blue-900 dark:text-white">
-                SymptomAI
-              </span>
-            </Link>
-
-            <div className="mb-8">
-              <h2 className="text-3xl font-bold text-theme-primary mb-2">Sign In</h2>
-              <p className="text-theme-secondary">Welcome back! Please enter your details.</p>
-            </div>
-
-            {error && (
-              <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-                <p className="text-sm text-red-600 dark:text-red-400 font-medium">{error}</p>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Email Field */}
-              <div>
-                <label className="block text-sm font-medium text-theme-primary mb-2">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-theme-muted" />
-                  </div>
-                  <input
-                    type="email"
-                    required
-                    className="w-full pl-12 pr-4 py-3 border border-theme rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none bg-theme-primary text-theme-primary"
-                    placeholder="you@example.com"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              {/* Password Field */}
-              <div>
-                <label className="block text-sm font-medium text-theme-primary mb-2">
-                  Password
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-theme-muted" />
-                  </div>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    className="w-full pl-12 pr-12 py-3 border border-theme rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none bg-theme-primary text-theme-primary"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-5 w-5 text-theme-muted hover:text-theme-secondary" />
-                    ) : (
-                      <Eye className="h-5 w-5 text-theme-muted hover:text-theme-secondary" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Remember Me & Forgot Password */}
-              <div className="flex items-center justify-between">
-                <label className="flex items-center">
-                  <input
-                    type="checkbox"
-                    className="rounded border-theme text-blue-400 focus:ring-blue-500"
-                  />
-                  <span className="ml-2 text-sm text-theme-secondary">Remember me</span>
-                </label>
-                <a href="#" className="text-sm font-medium text-blue-400 hover:text-blue-400">
-                  Forgot password?
-                </a>
-              </div>
-
-              {/* Submit Button */}
-              <Button
-                type="submit"
-                disabled={isLoading}
-                className="h-12 w-full text-base disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isLoading ? (
-                  <div className="flex items-center justify-center gap-2">
-                    <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    Signing in...
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-center gap-2">
-                    Sign In
-                    <ArrowRight className="h-5 w-5" />
-                  </div>
-                )}
-              </Button>
-            </form>
-
-            {/* Divider */}
-            <div className="relative my-8">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-theme"></div>
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-theme-card text-theme-muted">New to SymptomAI?</span>
-              </div>
-            </div>
-
-            {/* Sign Up Link */}
-            <div className="text-center">
-              <p className="text-theme-secondary">
-                Don't have an account?{" "}
-                <Link href="/signup" className="font-semibold text-blue-400 hover:text-blue-400">
-                  Create an account
-                </Link>
-              </p>
-            </div>
-
-            {/* Back to Home */}
-            <div className="mt-6 text-center">
-              <Link href="/" className="text-sm text-theme-muted hover:text-theme-secondary inline-flex items-center gap-1">
-                ← Back to home
-              </Link>
-            </div>
-          </div>
-
-          {/* Trust Badge */}
-          <div className="mt-6 text-center">
-            <p className="text-sm text-theme-muted">
-              🔒 Your data is secure and encrypted
-            </p>
-          </div>
+        <Button type="submit" disabled={isLoading} className="h-12 w-full text-base disabled:cursor-not-allowed disabled:opacity-50">
+          {isLoading ? "Signing in..." : (
+            <span className="flex items-center justify-center gap-2">
+              Sign In
+              <ArrowRight className="h-5 w-5" />
+            </span>
+          )}
+        </Button>
+      </form>
+      <div className="relative my-8">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-theme" />
+        </div>
+        <div className="relative flex justify-center text-sm">
+          <span className="bg-theme-card px-4 text-theme-muted">New to SymptomAI?</span>
         </div>
       </div>
-    </div>
+      <p className="text-center text-theme-secondary">
+        Don&apos;t have an account?{" "}
+        <Link href="/signup" className="font-semibold text-blue-400">
+          Create an account
+        </Link>
+      </p>
+      <div className="mt-6 text-center">
+        <Link href="/" className="inline-flex items-center gap-1 text-sm text-theme-muted hover:text-theme-secondary">
+          ← Back to home
+        </Link>
+      </div>
+    </AuthLayout>
   );
 }
 

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Mail, Lock, User, ArrowRight, Eye, EyeOff, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ThemeToggle from "@/components/ThemeToggle";
+import AuthLayout from "@/components/AuthLayout";
+import { FormField } from "@/components/FormField";
 
 export default function SignupPage() {
   const [username, setUsername] = useState("");
@@ -76,12 +77,10 @@ export default function SignupPage() {
         return;
       }
 
-      // Clear any existing data for this user
       const userId = email.toLowerCase();
       localStorage.removeItem(`conversations_${userId}`);
       localStorage.setItem(`conversations_${userId}`, JSON.stringify([]));
-      
-      // Show success and redirect
+
       router.push("/login?signup=success");
     } catch (err) {
       console.error("Signup failed:", err);
@@ -100,274 +99,115 @@ export default function SignupPage() {
   const strength = passwordStrength(password);
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-transparent p-4">
-      
-      {/* Theme Toggle */}
-      <div className="absolute top-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
-      
-      <div className="w-full max-w-6xl grid lg:grid-cols-2 gap-8 items-center relative z-10">
-        {/* Left Side - Branding */}
-        <div className="hidden lg:block space-y-6">
-          <Link href="/" className="inline-flex items-center gap-3 group">
-            <img src="/assistant.jpg" alt="" className="h-12 w-12 rounded-xl object-cover ring-2 ring-white/80" />
-            <span className="text-3xl font-semibold text-blue-900 dark:text-white">
-              SymptomAI
-            </span>
-          </Link>
-          
-          <h1 className="text-4xl lg:text-5xl font-bold text-theme-primary leading-tight">
-            Start Your Journey to
-            <span className="block text-blue-600 dark:text-blue-400">
-              Better Health
-            </span>
-          </h1>
-          
-          <p className="text-lg text-theme-secondary leading-relaxed">
-            Join thousands of users who trust SymptomAI for personalized health insights, 
-            AI-powered symptom analysis, and 24/7 health support.
-          </p>
-
-          {/* Benefits */}
-          <div className="space-y-4 pt-4">
-            <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-blue-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <div className="font-semibold text-theme-primary">Free to use</div>
-                <div className="text-sm text-theme-secondary">No credit card required</div>
+    <AuthLayout
+      title="Start Your Journey to"
+      highlight="Better Health"
+      description="Join thousands of users who trust SymptomAI for personalized health insights, AI-powered symptom analysis, and 24/7 health support."
+      highlights={[
+        { icon: CheckCircle, title: "Free to use", detail: "No credit card required" },
+        { icon: CheckCircle, title: "Instant access", detail: "Start using immediately after signup" },
+        { icon: CheckCircle, title: "Privacy first", detail: "Your health data stays private" },
+      ]}
+      cardTitle="Create Account"
+      cardSubtitle="Start your health journey today"
+      error={error}
+    >
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <FormField
+          label="Username"
+          icon={User}
+          type="text"
+          required
+          placeholder="johndoe"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          hint="At least 3 characters, letters, numbers, and underscores only"
+        />
+        <FormField
+          label="Email Address"
+          icon={Mail}
+          type="email"
+          required
+          placeholder="you@example.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <div>
+          <FormField
+            label="Password"
+            icon={Lock}
+            type={showPassword ? "text" : "password"}
+            required
+            placeholder="Create a strong password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            trailing={
+              <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Toggle password visibility">
+                {showPassword ? <EyeOff className="h-5 w-5 text-theme-muted" /> : <Eye className="h-5 w-5 text-theme-muted" />}
+              </button>
+            }
+          />
+          {password && (
+            <div className="mt-2 flex items-center gap-2">
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-blue-200">
+                <div className={`h-full ${strength.color} transition-all duration-300`} style={{ width: `${(strength.strength / 3) * 100}%` }} />
               </div>
+              <span className="text-xs font-medium text-blue-400">{strength.label}</span>
             </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-blue-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <div className="font-semibold text-theme-primary">Instant access</div>
-                <div className="text-sm text-theme-secondary">Start using immediately after signup</div>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-blue-500 flex-shrink-0 mt-0.5" />
-              <div>
-                <div className="font-semibold text-theme-primary">Privacy first</div>
-                <div className="text-sm text-theme-secondary">Your health data stays private</div>
-              </div>
-            </div>
-          </div>
+          )}
         </div>
-
-        {/* Right Side - Signup Form */}
-        <div className="w-full">
-          <div className="glass rounded-3xl p-8 sm:p-10">
-            {/* Mobile Logo */}
-            <Link href="/" className="lg:hidden flex items-center gap-2 mb-6 group">
-              <img src="/assistant.jpg" alt="" className="h-10 w-10 rounded-xl object-cover ring-2 ring-white/80" />
-              <span className="text-2xl font-semibold text-blue-900 dark:text-white">
-                SymptomAI
-              </span>
-            </Link>
-
-            <div className="mb-8">
-              <h2 className="text-3xl font-bold text-theme-primary mb-2">Create Account</h2>
-              <p className="text-theme-secondary">Start your health journey today</p>
-            </div>
-
-            {error && (
-              <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-                <p className="text-sm text-red-600 dark:text-red-400 font-medium">{error}</p>
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Username Field */}
-              <div>
-                <label className="block text-sm font-medium text-blue-400 mb-2">
-                  Username
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <User className="h-5 w-5 text-blue-400" />
-                  </div>
-                  <input
-                    type="text"
-                    required
-                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white/50 text-blue-900 outline-none backdrop-blur-md transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-100"
-                    placeholder="johndoe"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                  />
-                </div>
-                <p className="mt-1 text-xs text-blue-500">At least 3 characters, letters, numbers, and underscores only</p>
-              </div>
-
-              {/* Email Field */}
-              <div>
-                <label className="block text-sm font-medium text-blue-400 mb-2">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-blue-400" />
-                  </div>
-                  <input
-                    type="email"
-                    required
-                    className="w-full pl-12 pr-4 py-3 rounded-xl border border-blue-200 bg-white/50 text-blue-900 outline-none backdrop-blur-md transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-100"
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              {/* Password Field */}
-              <div>
-                <label className="block text-sm font-medium text-blue-400 mb-2">
-                  Password
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-blue-400" />
-                  </div>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    className="w-full pl-12 pr-12 py-3 rounded-xl border border-blue-200 bg-white/50 text-blue-900 outline-none backdrop-blur-md transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-100"
-                    placeholder="Create a strong password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-5 w-5 text-blue-400 hover:text-blue-400" />
-                    ) : (
-                      <Eye className="h-5 w-5 text-blue-400 hover:text-blue-400" />
-                    )}
-                  </button>
-                </div>
-                {password && (
-                  <div className="mt-2">
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className="flex-1 h-2 bg-blue-200 rounded-full overflow-hidden">
-                        <div 
-                          className={`h-full ${strength.color} transition-all duration-300`}
-                          style={{ width: `${(strength.strength / 3) * 100}%` }}
-                        />
-                      </div>
-                      <span className="text-xs font-medium text-blue-400">{strength.label}</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Confirm Password Field */}
-              <div>
-                <label className="block text-sm font-medium text-blue-400 mb-2">
-                  Confirm Password
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-blue-400" />
-                  </div>
-                  <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    required
-                    className="w-full pl-12 pr-12 py-3 rounded-xl border border-blue-200 bg-white/50 text-blue-900 outline-none backdrop-blur-md transition focus:border-transparent focus:ring-2 focus:ring-blue-500 dark:border-white/10 dark:bg-slate-900/40 dark:text-slate-100"
-                    placeholder="Confirm your password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center"
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff className="h-5 w-5 text-blue-400 hover:text-blue-400" />
-                    ) : (
-                      <Eye className="h-5 w-5 text-blue-400 hover:text-blue-400" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Terms Checkbox */}
-              <div className="flex items-start">
-                <input
-                  type="checkbox"
-                  checked={agreedToTerms}
-                  onChange={(e) => setAgreedToTerms(e.target.checked)}
-                  className="mt-1 rounded border-blue-300 text-blue-400 focus:ring-blue-500"
-                />
-                <label className="ml-2 text-sm text-blue-400">
-                  I agree to the{" "}
-                  <a href="#" className="text-blue-400 hover:text-blue-400 font-medium">
-                    Terms of Service
-                  </a>{" "}
-                  and{" "}
-                  <a href="#" className="text-blue-400 hover:text-blue-400 font-medium">
-                    Privacy Policy
-                  </a>
-                </label>
-              </div>
-
-              {/* Submit Button */}
-              <Button
-                type="submit"
-                disabled={isLoading}
-                className="h-12 w-full text-base disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isLoading ? (
-                  <div className="flex items-center justify-center gap-2">
-                    <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    Creating account...
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-center gap-2">
-                    Create Account
-                    <ArrowRight className="h-5 w-5" />
-                  </div>
-                )}
-              </Button>
-            </form>
-
-            {/* Divider */}
-            <div className="relative my-8">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-blue-50"></div>
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="bg-white px-4 text-blue-500 dark:bg-neutral-900 dark:text-neutral-400">Already have an account?</span>
-              </div>
-            </div>
-
-            {/* Sign In Link */}
-            <div className="text-center">
-              <Link href="/login" className="font-semibold text-blue-400 hover:text-blue-400">
-                Sign in instead
-              </Link>
-            </div>
-
-            {/* Back to Home */}
-            <div className="mt-6 text-center">
-              <Link href="/" className="text-sm text-blue-500 hover:text-blue-400 inline-flex items-center gap-1">
-                ← Back to home
-              </Link>
-            </div>
-          </div>
-
-          {/* Trust Badge */}
-          <div className="mt-6 text-center">
-            <p className="text-sm text-blue-500">
-              🔒 Your data is secure and encrypted
-            </p>
-          </div>
+        <FormField
+          label="Confirm Password"
+          icon={Lock}
+          type={showConfirmPassword ? "text" : "password"}
+          required
+          placeholder="Confirm your password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          trailing={
+            <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} aria-label="Toggle confirm password visibility">
+              {showConfirmPassword ? <EyeOff className="h-5 w-5 text-theme-muted" /> : <Eye className="h-5 w-5 text-theme-muted" />}
+            </button>
+          }
+        />
+        <div className="flex items-start">
+          <input
+            type="checkbox"
+            checked={agreedToTerms}
+            onChange={(e) => setAgreedToTerms(e.target.checked)}
+            className="mt-1 rounded border-blue-300 text-blue-400 focus:ring-blue-500"
+          />
+          <label className="ml-2 text-sm text-blue-400">
+            I agree to the Terms of Service and Privacy Policy
+          </label>
+        </div>
+        <Button type="submit" disabled={isLoading} className="h-12 w-full text-base disabled:cursor-not-allowed disabled:opacity-50">
+          {isLoading ? "Creating account..." : (
+            <span className="flex items-center justify-center gap-2">
+              Create Account
+              <ArrowRight className="h-5 w-5" />
+            </span>
+          )}
+        </Button>
+      </form>
+      <div className="relative my-8">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-theme" />
+        </div>
+        <div className="relative flex justify-center text-sm">
+          <span className="bg-theme-card px-4 text-theme-muted">Already have an account?</span>
         </div>
       </div>
-    </div>
+      <div className="text-center">
+        <Link href="/login" className="font-semibold text-blue-400">
+          Sign in instead
+        </Link>
+      </div>
+      <div className="mt-6 text-center">
+        <Link href="/" className="inline-flex items-center gap-1 text-sm text-theme-muted hover:text-theme-secondary">
+          ← Back to home
+        </Link>
+      </div>
+    </AuthLayout>
   );
 }
-
