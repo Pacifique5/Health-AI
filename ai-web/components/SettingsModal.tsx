@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, User, Bell, Shield, Palette, Globe, Check } from "lucide-react";
+import { User, Bell, Shield, Palette, Globe, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import Modal from "@/components/Modal";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -129,21 +130,7 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/50 p-4 backdrop-blur-sm">
-      <div className="glass max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl shadow-2xl">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-blue-50 p-6">
-          <h2 className="text-2xl font-bold text-blue-400">Settings</h2>
-          <Button
-            onClick={onClose}
-            variant="ghost"
-            size="sm"
-            className="rounded-xl hover:bg-blue-100"
-          >
-            <X className="h-5 w-5" />
-          </Button>
-        </div>
-
+    <Modal onClose={onClose} title="Settings" panelClassName="max-w-4xl">
         <div className="flex h-[600px]">
           {/* Sidebar */}
           <div className="w-64 border-r border-blue-50 bg-blue-50 p-4">
@@ -368,7 +355,6 @@ export default function SettingsModal({ isOpen, onClose, userInfo, onUserInfoUpd
             )}
           </div>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

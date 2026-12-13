@@ -1,7 +1,8 @@
 "use client";
 
-import { X, Activity, Heart, Shield, Clock, CheckCircle, AlertCircle, Info } from "lucide-react";
+import { Activity, Heart, Shield, Clock, CheckCircle, AlertCircle, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Modal from "@/components/Modal";
 import { useState } from "react";
 
 interface QuickActionModalProps {
@@ -465,23 +466,8 @@ export default function QuickActionModal({ isOpen, onClose, actionType, onSubmit
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/50 p-4 backdrop-blur-sm">
-      <div className="glass max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl shadow-2xl">
-        <div className="sticky top-0 bg-theme-card border-b border-theme px-6 py-4 flex items-center justify-between rounded-t-3xl">
-          <div className="flex-1" />
-          <Button
-            onClick={onClose}
-            variant="ghost"
-            size="sm"
-            className="rounded-xl"
-          >
-            <X className="h-5 w-5" />
-          </Button>
-        </div>
-        <div className="p-6">
-          {renderContent()}
-        </div>
-      </div>
-    </div>
+    <Modal onClose={onClose} panelClassName="max-w-2xl overflow-y-auto">
+      <div className="p-6">{renderContent()}</div>
+    </Modal>
   );
 }
